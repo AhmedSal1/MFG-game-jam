@@ -9,5 +9,5 @@ public class RefrenceManger : MonoBehaviour
         Instance = this;
     }
 
-    
+    public LayerMask playerLayer;
 }
