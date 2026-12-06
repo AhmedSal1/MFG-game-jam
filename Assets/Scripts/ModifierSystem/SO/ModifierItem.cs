@@ -5,8 +5,8 @@ public class ModifierItem : ScriptableObject
 {
     public string modifierName;
     public string description;
-    public string IdModifier;
     public ModifierRarity rarity;
     public ModifierType type;
     public Sprite icon;
+    public GameObject prefab;
 }
