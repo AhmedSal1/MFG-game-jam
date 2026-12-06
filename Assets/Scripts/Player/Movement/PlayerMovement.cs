@@ -9,7 +9,9 @@ public class PlayerMovement : MonoBehaviour
     [Header("Config")]
     [SerializeField] private float moveSpeed = 5;
     [SerializeField] private float accel = 30f;
-    [SerializeField] private float dashSpeed = 25;
+    [SerializeField] private float rollSpeed = 15;
+    [SerializeField] private float rollDuration = 0.3f;
+    [SerializeField] private float RollCooldown = 0.5f;
 
     //wiggle when moving
     [SerializeField] private float wiggleSpeed = 15f;
@@ -24,6 +26,11 @@ public class PlayerMovement : MonoBehaviour
     private bool isMoving;
     private bool isFacingRight = true;
 
+    private bool isRolling = false;
+    private float rollTimer = 0f;
+    private float rollCooldownTimer = 0f;
+    private Vector2 rollDirection;
+
     void Start()
     {
         startLocalPos = visualsTransform.localPosition;
@@ -31,13 +38,39 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        Movement();
+        if(isRolling)
+            RollMovement();
+        else
+            Movement();
     }
 
     private void Update()
     {
-        wiggle();
-        Flip();
+        if(rollCooldownTimer > 0f)
+        {
+            rollCooldownTimer -= Time.deltaTime;
+        }
+
+        if (InputManger.rollWasPressed && !isRolling && rollCooldownTimer <= 0f)
+        {
+            Roll();
+        }
+
+        if (isRolling)
+        {
+            rollTimer -= Time.deltaTime;
+            if(rollTimer <= 0f)
+            {
+                EndRoll();
+            }
+        }
+
+        if (!isRolling)
+        {
+            wiggle();
+            Flip();
+        }
+        
     }
     void Movement()
     {
@@ -81,5 +114,26 @@ public class PlayerMovement : MonoBehaviour
             visualsTransform.localRotation = Quaternion.Lerp(visualsTransform.localRotation, Quaternion.identity, Time.deltaTime * returnSpeed);
             visualsTransform.localPosition = Vector3.Lerp(visualsTransform.localPosition, startLocalPos, Time.deltaTime * returnSpeed);
         }
+    }
+
+    void RollMovement()
+    {
+        rb.linearVelocity = rollDirection * rollSpeed;
+    }
+
+    public void Roll()
+    {
+        Vector2 input = InputManger.Movement;
+        rollDirection = input.sqrMagnitude > 0.01f ? input.normalized : (isFacingRight ? Vector2.right : Vector2.left);
+
+        isRolling = true;
+        rollTimer = rollDuration;
+        rollCooldownTimer = RollCooldown;
+    }
+
+    public void EndRoll()
+    {
+        isRolling = false;
+        rb.linearVelocity = rollDirection * moveSpeed;
     }
 }
