@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7778734633736602784}
   - component: {fileID: 4648974430010799961}
   - component: {fileID: 3008709691542325018}
+  - component: {fileID: 6496740122984245379}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -126,6 +127,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &6496740122984245379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4630130514267021278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9789fe303628cff4990bfe5c9733ba96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  fireball: {fileID: 9217050297522364442, guid: 2b4613d57df51244eae66876f3e5b35a, type: 3}
 --- !u!1 &7697204791643803300
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,7 +221,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4208318204320376547, guid: 16b185b677267a14197e9e249e07c216, type: 3}
+  m_Sprite: {fileID: -9057730662662458018, guid: b7713ee94fc9c6e42b5f7ee8853f6599, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
