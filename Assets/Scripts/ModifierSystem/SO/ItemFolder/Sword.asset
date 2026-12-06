@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ModifierItem
   modifierName: Sword
   description: A basic sword
+  additionalValue: 2
   rarity: 1
   type: 1
-  icon: {fileID: 0}
-  prefab: {fileID: 0}
+  icon: {fileID: -6670616171948041706, guid: 40daed646c768f44e943746ac81d17c3, type: 3}
+  prefab: {fileID: 3096252823261314564, guid: b4464d3267aa36646a8cb28a87ceaa1c, type: 3}

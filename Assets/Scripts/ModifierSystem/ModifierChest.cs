@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ModifierChest : MonoBehaviour
+public class ModifierChest : MonoBehaviour, IInteractable
 {
     [SerializeField] private ModifierBrain brain;
 
@@ -14,6 +14,11 @@ public class ModifierChest : MonoBehaviour
     [Min(0.1f)] public float spawnRadius = 1.5f;
 
     private bool opened;
+
+    public void Interact()
+    {
+        Open();
+    }
 
     public void Open()
     {
@@ -42,10 +47,14 @@ public class ModifierChest : MonoBehaviour
         }
 
         Vector3 offset = new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0f);
-
         Vector3 position = transform.position + offset * spawnRadius;
 
-        Instantiate(item.prefab, position, Quaternion.identity);
+        GameObject obj = Instantiate(item.prefab, position, Quaternion.identity);
+
+        if (obj.TryGetComponent(out ModifierPickup pickup))
+            pickup.Init(brain, item);
+        else
+            Debug.LogError($"Il prefab di '{item.modifierName}' non ha ModifierPickup sulla radice.", obj);
     }
 
     private void OnValidate()

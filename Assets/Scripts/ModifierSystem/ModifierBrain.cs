@@ -36,13 +36,6 @@ public class ModifierBrain : MonoBehaviour
     [Header("Modifier System Settings")]
     [Min(1)] public int maxActiveModifiers = 3;
 
-    [Header("Rarity Weight")]
-    public float commonWeight = 50f;
-    public float uncommonWeight = 30f;
-    public float rareWeight = 15f;
-    public float epicWeight = 4f;
-    public float legendaryWeight = 1f;
-
     // Event to notify when a modifier is activated or deactivated or unclocked ecc..
     public event Action<ModifierItem> OnModifierUnclocked;
     public event Action<ModifierItem> OnModifierActivated;
@@ -187,11 +180,11 @@ public class ModifierBrain : MonoBehaviour
     {
         switch (rarity)
         {
-            case ModifierRarity.Common: return commonWeight;
-            case ModifierRarity.Uncommon: return uncommonWeight;
-            case ModifierRarity.Rare: return rareWeight;
-            case ModifierRarity.Epic: return epicWeight;
-            case ModifierRarity.Legendary: return legendaryWeight;
+            case ModifierRarity.Common: return DataManager.Instance.commonWeight;
+            case ModifierRarity.Uncommon: return DataManager.Instance.uncommonWeight;
+            case ModifierRarity.Rare: return DataManager.Instance.rareWeight;
+            case ModifierRarity.Epic: return DataManager.Instance.epicWeight;
+            case ModifierRarity.Legendary: return DataManager.Instance.legendaryWeight;
             default: return 1f;
         }
     }
@@ -203,10 +196,8 @@ public class ModifierBrain : MonoBehaviour
             if (m == null) continue;
             if (!UnlockedModifier.Contains(m)) UnlockedModifier.Add(m);
         }
-        foreach (ModifierItem m in UnlockedModifier)
-        {
-            if (m != null) UnlockedModifier.Remove(m);
-        }
+        
+        LockedModifier.RemoveAll(m => m != null && UnlockedModifier.Contains(m));
 
         while (activeModifiers.Count > maxActiveModifiers)
             activeModifiers.RemoveAt(activeModifiers.Count - 1);

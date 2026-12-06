@@ -6,19 +6,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform visualsTransform;
 
-    [Header("Config")]
-    [SerializeField] private float moveSpeed = 5;
-    [SerializeField] private float accel = 30f;
-    [SerializeField] private float rollSpeed = 15;
-    [SerializeField] private float rollDuration = 0.3f;
-    [SerializeField] private float RollCooldown = 0.5f;
-
     //wiggle when moving
     [SerializeField] private float wiggleSpeed = 15f;
     [SerializeField] private float wiggleAngle = 10f;
     [SerializeField] private float bobHeight = 0.08f;
     [SerializeField] private float returnSpeed = 10f;
-
 
     //private random ah
     private float wiggleTimer;
@@ -74,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
     }
     void Movement()
     {
-        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, InputManger.Movement * moveSpeed, accel * Time.fixedDeltaTime);
+        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, InputManger.Movement * DataManager.Instance.moveSpeed, DataManager.Instance.accel * Time.fixedDeltaTime);
     }
 
     private void Flip()
@@ -118,7 +110,7 @@ public class PlayerMovement : MonoBehaviour
 
     void RollMovement()
     {
-        rb.linearVelocity = rollDirection * rollSpeed;
+        rb.linearVelocity = rollDirection * DataManager.Instance.rollSpeed;
     }
 
     public void Roll()
@@ -127,13 +119,13 @@ public class PlayerMovement : MonoBehaviour
         rollDirection = input.sqrMagnitude > 0.01f ? input.normalized : (isFacingRight ? Vector2.right : Vector2.left);
 
         isRolling = true;
-        rollTimer = rollDuration;
-        rollCooldownTimer = RollCooldown;
+        rollTimer = DataManager.Instance.rollDuration;
+        rollCooldownTimer = DataManager.Instance.RollCooldown;
     }
 
     public void EndRoll()
     {
         isRolling = false;
-        rb.linearVelocity = rollDirection * moveSpeed;
+        rb.linearVelocity = rollDirection * DataManager.Instance.moveSpeed;
     }
 }
