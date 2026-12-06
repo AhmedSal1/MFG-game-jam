@@ -5,6 +5,7 @@ public class InputManger : MonoBehaviour
     public static PlayerInput playerInput;
 
     public static Vector2 Movement;
+    public static Vector2 Mouse;
 
     public static bool pauseWasPressed;
 
@@ -18,6 +19,7 @@ public class InputManger : MonoBehaviour
     InputAction _jumpAction;
     InputAction _rollAction;
     InputAction _pauseAction;
+    InputAction _mouseAction;
 
 
     private void Awake()
@@ -26,6 +28,7 @@ public class InputManger : MonoBehaviour
 
         _moveAction = playerInput.actions["Move"];
 
+        _mouseAction = playerInput.actions["Mouse"];
 
         _jumpAction = playerInput.actions["Jump"];
 
@@ -37,7 +40,9 @@ public class InputManger : MonoBehaviour
     private void Update()
     {
         Movement = _moveAction.ReadValue<Vector2>();
-
+        
+        Mouse = _mouseAction.ReadValue<Vector2>();
+        
         JumpWasPressed = _jumpAction.WasPressedThisFrame();
         JumpIsHeld = _jumpAction.IsPressed();
         JumpWasReleased = _jumpAction.WasReleasedThisFrame();

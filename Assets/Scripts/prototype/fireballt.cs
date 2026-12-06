@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class fireballt : MonoBehaviour
 {
-    [SerializeField] Rigidbody2D rb;
+    [SerializeField] Rigidbody rb;
     void Start()
     {
-        rb.linearVelocity = new Vector2(4,0);        
+        rb.linearVelocity = transform.forward * 5;        
     }
 }

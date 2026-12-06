@@ -7,11 +7,21 @@ public class VoiceCommand : MonoBehaviour
 
     [SerializeField] private UnityEvent fire;
 
+    [SerializeField] private MicrophoneVolumeLevel micLevel;
+
     private string _prevPartial = "";
+    private float _maxLevel;
 
     private void Start()
     {
         vosk.OnTranscriptionResult += OnResult;
+    }
+
+    
+
+    void Update()
+    {
+        _maxLevel = Mathf.Max(_maxLevel, micLevel.Level);
     }
 
     private void OnResult(string json)
@@ -41,12 +51,15 @@ public class VoiceCommand : MonoBehaviour
 
     private void Fire()
     {
-        Debug.LogWarning("Fire");
+        float loudness = micLevel.Level;
+        Debug.LogWarning("Fire " + loudness);
         fire.Invoke();
+        _maxLevel = 0f; 
     }
 
     private void Star()
     {
         Debug.LogWarning("Star");
+        _maxLevel = 0f; 
     }
 }
