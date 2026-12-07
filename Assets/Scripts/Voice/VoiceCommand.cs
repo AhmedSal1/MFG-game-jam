@@ -1,13 +1,12 @@
+using System;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class VoiceCommand : MonoBehaviour
 {
     [SerializeField] private VoskSpeechToText vosk;
-
-    [SerializeField] private UnityEvent fire;
-
     [SerializeField] private MicrophoneVolumeLevel micLevel;
+
+    public event Action<float> fireBall;
 
     private string _prevPartial = "";
     private float _maxLevel;
@@ -52,8 +51,9 @@ public class VoiceCommand : MonoBehaviour
     private void Fire()
     {
         float loudness = micLevel.Level;
+        float power = Mathf.InverseLerp(0.02f, 1f, loudness);
         Debug.LogWarning("Fire " + loudness);
-        fire.Invoke();
+        fireBall?.Invoke(power);
         _maxLevel = 0f; 
     }
 

@@ -46,6 +46,6 @@ public class MicrophoneVolumeLevel : MonoBehaviour
         Level = _smooth;
         PeakVol = _peakRaw;
 
-        bar.fillAmount = Mathf.Clamp01(Level * 4f);
+        bar.fillAmount = Mathf.Clamp01(Level );
     }
 }

@@ -143,17 +143,6 @@
                 },
                 {
                     "name": "",
-                    "id": "bf948b78-c8fa-4392-9cbe-05913a6f1c3f",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "64856a5f-6431-437a-abd2-9b4e4393730c",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
