@@ -33,7 +33,7 @@ public class FireBall : MonoBehaviour
         voiceCommand.fireBall += fire;
         canAttack = true;
     }
-    void OnDestroy()
+    void OnDisable()
     {
         voiceCommand.fireBall -= fire;
     }
