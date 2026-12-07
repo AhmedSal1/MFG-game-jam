@@ -93,6 +93,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5596e0b192cad54491ff5885d9b3ba5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RefrenceManger
+  player: {fileID: 0}
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -153,6 +154,56 @@ MonoBehaviour:
   rareWeight: 15
   epicWeight: 4
   legendaryWeight: 1
+--- !u!1 &2505968856256521356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6190300080349259159}
+  - component: {fileID: 824966796236317640}
+  m_Layer: 0
+  m_Name: Timer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6190300080349259159
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2505968856256521356}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4.0464296, y: 0, z: 9.90681}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6776312342424790896}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &824966796236317640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2505968856256521356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca038893bac1cca4bb6033f16adb8582, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  timerText: {fileID: 0}
+  startTime: 300
+  startOnAwake: 1
+  onTimerEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2747495733649449566
 GameObject:
   m_ObjectHideFlags: 0
@@ -318,6 +369,7 @@ Transform:
   - {fileID: 1618171177401592581}
   - {fileID: 4153449028967074244}
   - {fileID: 3296629833352095281}
+  - {fileID: 6190300080349259159}
   - {fileID: 4296106603121016553}
   - {fileID: 5974626140738938550}
   - {fileID: 2161841080221522793}
