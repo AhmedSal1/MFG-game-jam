@@ -12,6 +12,7 @@ public class FireBall : MonoBehaviour
 
     //FEEL
     [SerializeField] private AudioClip sfx_FireBall;
+    [SerializeField] private ParticleSystem fireParticle;
     [SerializeField] private ShakeData shakeFire;
 
     [Header("Configration")]
@@ -55,6 +56,7 @@ public class FireBall : MonoBehaviour
 
         //feel
         SoundFXManger.Instance.PlaySoundFXClip(sfx_FireBall,transform.position,1,true);
+        ParticalManger.instance.PlayPartical(fireParticle,attackPos);
         CameraShakerHandler.Shake(shakeFire);
 
         //attack cooldown

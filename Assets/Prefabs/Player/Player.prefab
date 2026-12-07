@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 101682760985046910}
   - component: {fileID: 8387111446168958204}
   m_Layer: 0
-  m_Name: IMG-20261207-WA0007
+  m_Name: HandsHooldingTheBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1637720409467156749}
   serializedVersion: 2
   m_LocalRotation: {x: 0.19266842, y: -0, z: -0, w: 0.98126394}
-  m_LocalPosition: {x: 0.046, y: -0.0376, z: 0.1254}
+  m_LocalPosition: {x: 0.046, y: -0.0261, z: 0.1301}
   m_LocalScale: {x: 0.048656985, y: 0.048656985, z: 0.048656985}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -329,11 +329,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireBallTEST
   voiceCommand: {fileID: 5918685443887408215}
-  fireball: {fileID: 9217050297522364442, guid: 2b4613d57df51244eae66876f3e5b35a, type: 3}
   playerCam: {fileID: 5644637095695155220}
+  attackPos: {fileID: 2152865547264180583}
+  fireBallProj: {fileID: 7555758801631921935, guid: 2b4613d57df51244eae66876f3e5b35a, type: 3}
   sfx_FireBall: {fileID: 8300000, guid: b9aa7ee93a82c95468c2fc2822c9aa43, type: 3}
+  fireParticle: {fileID: 710586508783191320, guid: 405e2ea279340cc49a5409568617ed66, type: 3}
   shakeFire: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
-  attackCoolDown: 1
+  attackCoolDown: 0.8
+  maxProjectileSpeed: 20
+  minProjectileSpeed: 4
+  minProjectileScale: 0.5
+  maxProjectileScale: 3
+  minProjectileDamage: 10
+  maxProjectileDamage: 25
 --- !u!1 &2480667933916702825
 GameObject:
   m_ObjectHideFlags: 0
@@ -350,7 +358,7 @@ GameObject:
   - component: {fileID: 4547747498737162699}
   m_Layer: 0
   m_Name: Player(MOVES)
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -523,6 +531,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3731021269065801524}
+  - {fileID: 2152865547264180583}
   m_Father: {fileID: 2815241404609392723}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &5101257612133845720
@@ -770,6 +779,37 @@ MonoBehaviour:
   orientation: {fileID: 2601695974553270781}
   cam: {fileID: 5101257612133845720}
   sensMultiplier: 0.05
+--- !u!1 &5832908567650306873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2152865547264180583}
+  m_Layer: 0
+  m_Name: AttackPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2152865547264180583
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5832908567650306873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.384, z: 0.532}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9188524714969181705}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8196623868058404230
 GameObject:
   m_ObjectHideFlags: 0
