@@ -1,4 +1,4 @@
-using TMPro;
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -16,6 +16,8 @@ public abstract class Enemy : MonoBehaviour
     [Header("NavMesh settings")]
     [SerializeField] protected float stoppingDistance = 1.5f;
     [SerializeField] protected float pathUpdateInterval = 0.2f;
+
+    public event Action onHit;
 
     protected int currentHealth;
     protected Transform player;
@@ -138,6 +140,7 @@ public abstract class Enemy : MonoBehaviour
     public virtual void TakeDamage(int damage)
     {
         currentHealth -= damage;
+        onHit?.Invoke();
         if (currentHealth <= 0)
             Die();
     }
@@ -146,6 +149,13 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Die()
     {
-        Destroy(gameObject);
+        if(ObjectPoolingManger.IsPooled(gameObject))
+        {
+            ObjectPoolingManger.ReturnObjectToPool(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 }

@@ -230,4 +230,8 @@ public class ObjectPoolingManger : MonoBehaviour
             Debug.LogWarning("Trying to return an object that is not pooling: " + obj.name);
         }
     }
+    public static bool IsPooled(GameObject obj)
+    {
+        return obj != null && _cloneToPrefabMap != null && _cloneToPrefabMap.ContainsKey(obj);
+    }
 }

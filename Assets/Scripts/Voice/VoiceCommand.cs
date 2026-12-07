@@ -33,21 +33,20 @@ public class VoiceCommand : MonoBehaviour
         if (!string.IsNullOrEmpty(partial))
         {
             string p = partial.ToLowerInvariant().Trim();
-            
-            if (p != _prevPartial)
-            {
-                if (p == "fireball")
-                    Fire();
-                else if (p == "star")
-                    Star();
-            }
+
+            if (p.Contains("fireball") && !_prevPartial.Contains("fireball"))
+                Fire();
+            else if (p.Contains("star") && !_prevPartial.Contains("star"))
+                Star();
 
             _prevPartial = p;
             return;
         }
+
         _prevPartial = "";
     }
 
+    
     private void Fire()
     {
         float loudness = micLevel.Level;

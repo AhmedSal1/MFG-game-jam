@@ -21,6 +21,9 @@ public class FireBall : MonoBehaviour
     [SerializeField] private float minProjectileSpeed = 4f;
     [SerializeField] private float minProjectileScale = 0.5f;
     [SerializeField] private float maxProjectileScale = 3f;
+    
+    [SerializeField] private float minProjectileDamage = 10f;
+    [SerializeField] private float maxProjectileDamage = 25f;
 
     bool canAttack;
 
@@ -46,8 +49,9 @@ public class FireBall : MonoBehaviour
         //adjust the scale/power/speed of the fireball
         float ballScale = Mathf.Lerp(minProjectileScale, maxProjectileScale, power);
         float ballSpeed = Mathf.Lerp(maxProjectileSpeed, minProjectileSpeed, power);
+        float damage = Mathf.Lerp(minProjectileDamage, maxProjectileDamage, power);
 
-        ball.lunch(ballSpeed,ballScale);
+        ball.lunch(ballSpeed,ballScale,damage);
 
         //feel
         SoundFXManger.Instance.PlaySoundFXClip(sfx_FireBall,transform.position,1,true);
