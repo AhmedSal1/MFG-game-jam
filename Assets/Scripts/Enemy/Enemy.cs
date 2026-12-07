@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 
 [RequireComponent(typeof(CharacterController))]
 public abstract class Enemy : MonoBehaviour
@@ -11,11 +13,17 @@ public abstract class Enemy : MonoBehaviour
     [Header("Gravity Settings")]
     [SerializeField] protected float gravityScale = -20f;
 
+    [Header("NavMesh settings")]
+    [SerializeField] protected float stoppingDistance = 1.5f;
+    [SerializeField] protected float pathUpdateInterval = 0.2f;
+
     protected int currentHealth;
     protected Transform player;
     protected CharacterController controller;
+    protected NavMeshAgent agent;
 
     private float verticalVelocity;
+    private float nextPathUpdateTime;
 
     // if the enemy should be affected by gravity, this can be overridden in derived classes
     protected virtual bool UseGravity => true;
@@ -24,9 +32,20 @@ public abstract class Enemy : MonoBehaviour
     {
         currentHealth = maxHealth;
         controller = GetComponent<CharacterController>();
+        agent = GetComponent<NavMeshAgent>();
+
+        agent.updatePosition = false;
+        agent.updateRotation = false;
+        agent.speed = moveSpeed;
+        agent.stoppingDistance = stoppingDistance;
     }
 
     protected virtual void OnEnable()
+    {
+        FindPlayer();
+    }
+
+    private void FindPlayer()
     {
         GameObject playerObj = RefrenceManger.Instance.player;
 
@@ -39,7 +58,11 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void Update()
     {
         if(player == null)
-            return;
+        {
+            FindPlayer();
+            if(player == null) 
+                return;
+        }
 
         Move();
     }
@@ -48,32 +71,55 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Move()
     {
-        MoveController(GetDirectionToPlayer() * moveSpeed);
+        MoveController(GetNavMeshDirection() * moveSpeed);
+    }
+
+    protected Vector3 GetNavMeshDirection()
+    {
+        if(!agent.isOnNavMesh)
+            return Vector3.zero;
+
+        if(Time.time >= nextPathUpdateTime)
+        {
+            agent.SetDestination(player.position);
+            nextPathUpdateTime = Time.time + pathUpdateInterval;
+        }
+
+        Vector3 direction = agent.desiredVelocity;
+        direction.y = 0f;
+        return direction.normalized;
     }
 
     protected void MoveController(Vector3 horizontalVelocity)
     {
         if (UseGravity)
         {
-            if (controller.isGrounded && verticalVelocity < 0f)
+            if (controller.isGrounded && verticalVelocity > 0)
                 verticalVelocity = -2f;
             verticalVelocity += gravityScale * Time.deltaTime;
         }
         else
         {
-            verticalVelocity = 0f;
+            verticalVelocity = 0;
         }
 
         Vector3 velocity = horizontalVelocity + Vector3.up * verticalVelocity;
         controller.Move(velocity * Time.deltaTime);
 
-        RotateTowardsPlayer();
+        if(agent.isOnNavMesh)
+            agent.nextPosition = transform.position;
+
+        Vector3 lookDirection = horizontalVelocity;
+        lookDirection.y = 0;
+        if(lookDirection.sqrMagnitude < 0.01f)
+            lookDirection = GetDirectionToPlayer();
+
+        RotateTowards(lookDirection);
     }
 
-    protected void RotateTowardsPlayer()
+    protected void RotateTowards(Vector3 direction)
     {
-        Vector3 direction = GetDirectionToPlayer();
-        if (direction == Vector3.zero) return;
+        if(direction == Vector3.zero) return;
 
         Quaternion targetRotation = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);

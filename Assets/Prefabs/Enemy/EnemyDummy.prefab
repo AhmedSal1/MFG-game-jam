@@ -100,6 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4099447979820559913}
   - component: {fileID: 4933641067258817943}
+  - component: {fileID: 3529142725935437461}
   - component: {fileID: 5434606375664491431}
   m_Layer: 0
   m_Name: EnemyDummy
@@ -150,6 +151,28 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!195 &3529142725935437461
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1815852494112220212}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!114 &5434606375664491431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,6 +189,8 @@ MonoBehaviour:
   rotationSpeed: 10
   maxHealth: 10
   gravityScale: -20
+  stoppingDistance: 1.5
+  pathUpdateInterval: 0.2
   canDie: 1
 --- !u!1 &3846653339313982714
 GameObject:
