@@ -28,7 +28,7 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void OnEnable()
     {
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObj = RefrenceManger.Instance.player;
 
         if (playerObj != null)
             player = playerObj.transform;
