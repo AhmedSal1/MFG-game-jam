@@ -10,7 +10,7 @@ public class DummyEnemy : Enemy
     {
         MoveController(Vector3.zero);
 
-        Vector3 direction = player.position - transform.position;
+        Vector3 direction = GetDirectionToPlayer();
         if (direction != Vector3.zero)
             transform.rotation = Quaternion.LookRotation(direction.normalized);
     }
