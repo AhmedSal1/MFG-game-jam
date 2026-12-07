@@ -42,6 +42,7 @@ public class Lightning : MonoBehaviour
         //adjust the scale/power/speed of the fireball
         float Range = Mathf.Lerp(minLightningRange, maxLightningRange, power);
         float CoolDown = Mathf.Lerp(maxAttackCoolDown, minAttackCoolDown, power);
+        float size = Mathf.Lerp(1, 10, power);
         float damage = Mathf.Lerp(minLightningDamage, maxLightningamage, power);
 
         var main = lightningParticle.main; 
@@ -53,7 +54,7 @@ public class Lightning : MonoBehaviour
             {
                 enemy.TakeDamage((int)damage);
             }
-            ParticalManger.instance.PlayPartical(lightningHitParticle,hit.collider.transform.position);
+            ParticalManger.instance.PlayPartical(lightningHitParticle,hit.point);
             main.startSpeed = hit.distance;
         }
         else
@@ -64,6 +65,7 @@ public class Lightning : MonoBehaviour
         //feel
         SoundFXManger.Instance.PlaySoundFXClip(sfx_Lightning,transform.position,1,true);
         
+        main.startSize = size;
         lightningParticle.Play();
 
         CameraShakerHandler.Shake(shake);
