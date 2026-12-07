@@ -93,6 +93,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5596e0b192cad54491ff5885d9b3ba5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RefrenceManger
+  player: {fileID: 0}
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -198,6 +199,56 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundFXManger
   soundFxManger: {fileID: 5188688933616337356, guid: a27fcebb8aad7784699cbf896cb6bf52, type: 3}
+--- !u!1 &2945152129719487253
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3499832929304775376}
+  - component: {fileID: 5630304682091414645}
+  m_Layer: 0
+  m_Name: Timer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3499832929304775376
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2945152129719487253}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.09514, y: 0, z: 5.67916}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6776312342424790896}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5630304682091414645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2945152129719487253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8169170f843997d488b5da17ab790a86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  timerText: {fileID: 0}
+  startTime: 300
+  startOnAwake: 1
+  onTimerEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4562529001325297439
 GameObject:
   m_ObjectHideFlags: 0
@@ -317,6 +368,7 @@ Transform:
   m_Children:
   - {fileID: 1618171177401592581}
   - {fileID: 4153449028967074244}
+  - {fileID: 3499832929304775376}
   - {fileID: 3296629833352095281}
   - {fileID: 4296106603121016553}
   - {fileID: 5974626140738938550}
