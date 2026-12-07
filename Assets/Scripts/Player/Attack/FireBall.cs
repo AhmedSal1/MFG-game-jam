@@ -1,5 +1,4 @@
 using FirstGearGames.SmoothCameraShaker;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class FireBall : MonoBehaviour

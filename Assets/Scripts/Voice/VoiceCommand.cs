@@ -7,6 +7,7 @@ public class VoiceCommand : MonoBehaviour
     [SerializeField] private MicrophoneVolumeLevel micLevel;
 
     public event Action<float> fireBall;
+    public event Action<float> thunder;
 
     private string _prevPartial = "";
     private float _maxLevel;
@@ -38,6 +39,8 @@ public class VoiceCommand : MonoBehaviour
                 Fire();
             else if (p.Contains("star") && !_prevPartial.Contains("star"))
                 Star();
+            else if (p.Contains("thunder") && !_prevPartial.Contains("thunder"))
+                Thunder();
 
             _prevPartial = p;
             return;
@@ -53,6 +56,13 @@ public class VoiceCommand : MonoBehaviour
         float power = Mathf.InverseLerp(0.02f, 1f, loudness);
         Debug.LogWarning("Fire " + loudness);
         fireBall?.Invoke(power);
+        _maxLevel = 0f; 
+    }
+    private void Thunder()
+    {
+        float loudness = micLevel.Level;
+        float power = Mathf.InverseLerp(0.02f, 1f, loudness);
+        thunder?.Invoke(power);
         _maxLevel = 0f; 
     }
 
