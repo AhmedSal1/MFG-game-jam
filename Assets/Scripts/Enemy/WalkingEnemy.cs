@@ -1,6 +1,3 @@
-using FirstGearGames.Utilities.Structures;
-using System.Runtime.CompilerServices;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class WalkingEnemy : Enemy
@@ -21,10 +18,15 @@ public class WalkingEnemy : Enemy
     [Header("Visuals")]
     [SerializeField] private Transform visualModel;
     [SerializeField] private float lungeDistance = 0.5f;
+    [SerializeField] private float shakeAmount = 0.04f;
+    [SerializeField] private float shakeSpeed = 60f;
+    [SerializeField] private float tiltAngle = 10f;
+    [SerializeField] private float twistAngle = 6f;
     [SerializeField] private Animator animator;
 
     private Vector3 smoothedVelocity;
     private Vector3 visualStartLocalPosition;
+    private Quaternion visualStartLocalRotation;
 
     private bool hitPending;
     private float attackStartTime;
@@ -38,7 +40,11 @@ public class WalkingEnemy : Enemy
         agent.stoppingDistance = 0f;
 
         if(visualModel != null)
+        {
             visualStartLocalPosition = visualModel.localPosition;
+            visualStartLocalRotation = visualModel.localRotation;
+        }
+            
     }
 
     protected override void OnEnable()
@@ -53,7 +59,10 @@ public class WalkingEnemy : Enemy
         playerRadius = -1f;
 
         if (visualModel != null)
+        {
             visualModel.localPosition = visualStartLocalPosition;
+            visualModel.localRotation = visualStartLocalRotation;
+        }
     }
 
     protected override void Move()
@@ -114,9 +123,15 @@ public class WalkingEnemy : Enemy
 
         float duration = Mathf.Max(hitDelay * 2f, 0.1f);
         float progress = Mathf.Clamp01((Time.time - attackStartTime) / duration);
-        float offset = Mathf.Sin(progress * Mathf.PI) * lungeDistance;
 
-        visualModel.localPosition = visualStartLocalPosition + Vector3.forward * offset;
+        float swing = Mathf.Clamp01(Mathf.Sin(progress * Mathf.PI));
+        float shake = Mathf.Sin(Time.time * shakeSpeed) * shakeAmount * Mathf.Pow(swing, 4f);
+
+        Vector3 offSet = Vector3.forward * (swing * lungeDistance) + Vector3.right * shake;
+        Quaternion rotation = Quaternion.Euler(swing * tiltAngle, swing * twistAngle, 0f);
+        
+        visualModel.localPosition = visualStartLocalPosition + offSet;
+        visualModel.localRotation = visualStartLocalRotation * rotation;
     }
 
     private static float FindRadius(Transform target)
