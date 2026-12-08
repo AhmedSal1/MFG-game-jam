@@ -23,6 +23,8 @@ public class FlyingEnemyShoot : Enemy
 
     [Header("Visuals")]
     [SerializeField] private Transform visualModel;
+    [SerializeField] private float maxTiltAngle = 20f;
+    [SerializeField] private float tiltSmoothing = 6f;
     [SerializeField] private float bobAmplitude = 0.25f;
     [SerializeField] private float bobFrequency = 2f;
 
@@ -139,6 +141,16 @@ public class FlyingEnemyShoot : Enemy
     {
         if (visualModel == null)
             return;
+
+        Vector3 localVelocity = transform.InverseTransformDirection(smoothedVelocity);
+
+        float pitch = Mathf.Clamp(localVelocity.z / Mathf.Max(moveSpeed, 0.01f), -1f, 1f) * maxTiltAngle;
+
+        float roll = -Mathf.Clamp(localVelocity.x / Mathf.Max(moveSpeed, 0.01f), -1f, 1f) * maxTiltAngle;
+
+        Quaternion targetRotation = Quaternion.Euler(pitch, 0f, roll) * visualStartLocalRotation;
+
+        visualModel.localRotation = Quaternion.Slerp(visualModel.localRotation, targetRotation, tiltSmoothing * Time.deltaTime);
 
         float bob = Mathf.Sin(Time.time * bobFrequency + bobPhase) * bobAmplitude;
 

@@ -113,8 +113,6 @@ public class WalikingEnemyShooter : Enemy
         Vector3 aimPosition = player.position + Vector3.up;
         Vector3 direction = (aimPosition - shootingPoint.position).normalized;
 
-        RotateTowards(new Vector3(direction.x, 0f, direction.z));
-
         aimTimer += Time.deltaTime;
         if (aimTimer < aimDelay) return;
 
@@ -144,6 +142,17 @@ public class WalikingEnemyShooter : Enemy
             Debug.LogWarning($"{name}: Projectile has no EnemyProjectile component.");
             Destroy(bullet);
         }
+    }
+
+    protected override Vector3 GetLookDirection(Vector3 horizontalVelocity)
+    {
+        Vector3 toPlayer = player.position - transform.position;
+        toPlayer.y = 0f;
+
+        if (toPlayer.magnitude <= attackRange)
+            return toPlayer.normalized;
+
+        return base.GetLookDirection(horizontalVelocity);
     }
 
     private void UpdateVisuals()
