@@ -1,5 +1,7 @@
+using DG.Tweening;
 using FirstGearGames.SmoothCameraShaker;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class FireBall : MonoBehaviour
 {
@@ -8,6 +10,8 @@ public class FireBall : MonoBehaviour
     [SerializeField] private GameObject playerCam;
     [SerializeField] private Transform attackPos;
     [SerializeField] private fireBallProjectile fireBallProj;
+    [SerializeField] private Transform groupImage;
+    [SerializeField] private Image imagePrefab;
 
     //FEEL
     [SerializeField] private AudioClip sfx_FireBall;
@@ -26,14 +30,24 @@ public class FireBall : MonoBehaviour
     [SerializeField] private float maxProjectileDamage = 25f;
 
     bool canAttack;
-
+    Image image;
+    void Awake()
+    {
+        image = Instantiate(imagePrefab,groupImage);
+    }
     void OnEnable()
     {
+        image.rectTransform.localScale = Vector3.one;
+        image.rectTransform.DOScale(2,0.2f);
+
         voiceCommand.fireBall += fire;
         canAttack = true;
     }
     void OnDisable()
     {
+        image.rectTransform.localScale = new Vector2(2,2);
+        image.rectTransform.DOScale(1,0.2f);
+
         voiceCommand.fireBall -= fire;
     }
     
@@ -60,6 +74,8 @@ public class FireBall : MonoBehaviour
 
         //attack cooldown
         canAttack = false;
+        image.fillAmount = 0;
+        image.DOFillAmount(1,attackCoolDown);
         Invoke(nameof(resetAttack),attackCoolDown);
     }
 

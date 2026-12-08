@@ -1,12 +1,15 @@
+using DG.Tweening;
 using FirstGearGames.SmoothCameraShaker;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Lightning : MonoBehaviour
 {
     [Header("Assignables")]
     [SerializeField] private VoiceCommand voiceCommand;
     [SerializeField] private GameObject playerCam;
-    [SerializeField] private Transform attackPos;
+    [SerializeField] private Transform groupImage;
+    [SerializeField] private Image imagePrefab;
 
     //FEEL
     [SerializeField] private AudioClip sfx_Lightning;
@@ -24,14 +27,25 @@ public class Lightning : MonoBehaviour
     [SerializeField] private float maxLightningamage = 15f;
 
     bool canAttack;
+    Image image;
 
+    void Awake()
+    {
+        image = Instantiate(imagePrefab,groupImage);
+    }
     void OnEnable()
     {
+        image.rectTransform.localScale = Vector3.one;
+        image.rectTransform.DOScale(2,0.2f);
+
         voiceCommand.thunder += fire;
         canAttack = true;
     }
     void OnDisable()
     {
+        image.rectTransform.localScale = new Vector2(2,2);
+        image.rectTransform.DOScale(1,0.2f);
+
         voiceCommand.thunder -= fire;
     }
     
@@ -72,6 +86,8 @@ public class Lightning : MonoBehaviour
 
         //attack cooldown
         canAttack = false;
+        image.fillAmount = 0;
+        image.DOFillAmount(1,CoolDown);
         Invoke(nameof(resetAttack),CoolDown);
     }
 
