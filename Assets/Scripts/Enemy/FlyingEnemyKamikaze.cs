@@ -20,6 +20,7 @@ public class FlyingEnemyKamikaze : Enemy
     [SerializeField] private float explosionRadius = 5f;
     [SerializeField] private float explosionDamage = 30f;
     [SerializeField] private ParticleSystem explosionEffect;
+    [SerializeField] private AudioClip sfx_Explosion;
 
     [Header("Visuals")]
     [Tooltip("Child model of this object. The root is never touched.")]
@@ -136,6 +137,7 @@ public class FlyingEnemyKamikaze : Enemy
             ParticalManger.instance.PlayPartical(explosionEffect,transform.position);
 
         Vector3 playerCenter = player.position + Vector3.up * attackHeight;
+        SoundFXManger.Instance.PlaySoundFXClip(sfx_Explosion,transform.position,1,true);
 
         if (DataManager.Instance != null && Vector3.Distance(transform.position, playerCenter) <= explosionRadius)
             DataManager.Instance.Health = Mathf.Max(0f, DataManager.Instance.Health - explosionDamage);

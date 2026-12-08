@@ -3162,6 +3162,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5327989063379508838, guid: c96b9517ad7e4a44c8adc17e453c91e8, type: 3}
+      propertyPath: sfx_Explosion
+      value: 
+      objectReference: {fileID: 8300000, guid: 526ed997bf071984d893833c593eb331, type: 3}
+    - target: {fileID: 5327989063379508838, guid: c96b9517ad7e4a44c8adc17e453c91e8, type: 3}
+      propertyPath: explosionRadius
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5622630443738411306, guid: c96b9517ad7e4a44c8adc17e453c91e8, type: 3}
       propertyPath: m_Name
       value: EnemyFlyKamikaze

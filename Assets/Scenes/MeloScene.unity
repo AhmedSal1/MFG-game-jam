@@ -1244,6 +1244,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 260443563883645830, guid: 7dad4ef22445f0b4e9fb32bfe2a9b23c, type: 3}
+      propertyPath: rend
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5338165154376191473, guid: 7dad4ef22445f0b4e9fb32bfe2a9b23c, type: 3}
       propertyPath: m_Name
       value: EnemyWalkingShooter
