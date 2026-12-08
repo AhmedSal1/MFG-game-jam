@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3116169242886939506}
   - component: {fileID: 5187493681873611749}
   - component: {fileID: 4292099570033389666}
+  - component: {fileID: 3370460596634430275}
   m_Layer: 0
   m_Name: EnemyFlyShoot
   m_TagString: Untagged
@@ -98,7 +99,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlyingEnemyShoot
   moveSpeed: 5
   rotationSpeed: 10
-  maxHealth: 200
+  maxHealth: 20
+  deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   gravityScale: -20
   stoppingDistance: 1.5
   pathUpdateInterval: 0.2
@@ -135,6 +137,19 @@ MonoBehaviour:
   rend: {fileID: 6442000820199510191}
   resetColorTime: 0.1
   glowColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &3370460596634430275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2230807385002102943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93489be73a6d81b47b76d9c22f07ad29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::hitSfx
+  sfx_Hit: {fileID: 8300000, guid: aef3f9c1bc801344c8274706c9a15403, type: 3}
 --- !u!1 &2472197339168445216
 GameObject:
   m_ObjectHideFlags: 0

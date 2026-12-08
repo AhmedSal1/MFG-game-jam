@@ -116,7 +116,7 @@ public class FlyingEnemyShoot : Enemy
         if (projectile == null || shootingPoint == null)
             return;
 
-        GameObject bullet = Instantiate(projectile, shootingPoint.position, Quaternion.LookRotation(direction));
+        GameObject bullet = ObjectPoolingManger.SpawnObject(projectile, shootingPoint.position, Quaternion.LookRotation(direction));
 
         EnemyProjectile projectileComponent = bullet.GetComponent<EnemyProjectile>();
 

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -15,9 +16,9 @@ public class EnemyProjectile : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
-    private void Start()
+    private void OnEnable()
     {
-        Destroy(gameObject, lifeTime);
+        StartCoroutine(destroyWait(lifeTime));
     }
 
     public void Initialize(float speed, float damage)
@@ -32,16 +33,17 @@ public class EnemyProjectile : MonoBehaviour
         if (hasHit) return;
 
         if (other.GetComponentInParent<Enemy>() != null) return;
+        if(other.TryGetComponent<PlayerHealth>(out PlayerHealth health))
+        {
+            health.takeDamage(damage);
+        }
 
-        bool isPlayer = other.transform.IsChildOf(RefrenceManger.Instance.player.transform);
-
-        if (!isPlayer && other.isTrigger) return;
-
-        hasHit = true;
-
-        if (isPlayer && DataManager.Instance != null)
-            DataManager.Instance.Health = Mathf.Max(0f, DataManager.Instance.Health - damage);
-
-        Destroy(gameObject);
+        ObjectPoolingManger.ReturnObjectToPool(gameObject);
+    }
+    IEnumerator destroyWait(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        ObjectPoolingManger.ReturnObjectToPool(gameObject);
     }
 }
+

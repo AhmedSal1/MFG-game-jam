@@ -18,7 +18,7 @@ public class FlyingEnemyKamikaze : Enemy
     [SerializeField] private float chargeTime = 2f;
     [Tooltip("Must be larger than Trigger Distance.")]
     [SerializeField] private float explosionRadius = 5f;
-    [SerializeField] private float explosionDamage = 30f;
+    [SerializeField] private float explosionDamage = 15f;
     [SerializeField] private ParticleSystem explosionEffect;
     [SerializeField] private AudioClip sfx_Explosion;
 
@@ -139,9 +139,14 @@ public class FlyingEnemyKamikaze : Enemy
         Vector3 playerCenter = player.position + Vector3.up * attackHeight;
         SoundFXManger.Instance.PlaySoundFXClip(sfx_Explosion,transform.position,1,true);
 
-        if (DataManager.Instance != null && Vector3.Distance(transform.position, playerCenter) <= explosionRadius)
-            DataManager.Instance.Health = Mathf.Max(0f, DataManager.Instance.Health - explosionDamage);
-
+        RaycastHit[] hits = Physics.SphereCastAll(transform.position,explosionRadius,transform.forward);
+        foreach (var hit in hits)
+        {
+            if(hit.collider.TryGetComponent<PlayerHealth>(out PlayerHealth health))
+            {
+                health.takeDamage(explosionDamage);
+            }
+        }
         Die();
     }
 

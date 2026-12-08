@@ -20,7 +20,7 @@ public class Footsteps : MonoBehaviour
         {
             if (InputManger.Movement.magnitude > 0.05f && playerMovement.grounded)
             {
-                SoundFXManger.Instance.PlaySoundFXClip(footStepsSfx[Random.Range(0, footStepsSfx.Length)],transform.position, 1f, true);
+                SoundFXManger.Instance.PlaySoundFXClip(footStepsSfx[Random.Range(0, footStepsSfx.Length)],transform.position, 0.4f, true);
                 float dellay = soundDellay + Random.Range(0.05f,0.1f);
                 yield return new WaitForSeconds(soundDellay);
             }

@@ -188,6 +188,7 @@ MonoBehaviour:
   moveSpeed: 5
   rotationSpeed: 10
   maxHealth: 200
+  deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   gravityScale: -20
   stoppingDistance: 1.5
   pathUpdateInterval: 0.2

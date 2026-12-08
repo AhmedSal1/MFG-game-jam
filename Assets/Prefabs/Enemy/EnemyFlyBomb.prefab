@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5327989063379508838}
   - component: {fileID: 3967617761988256749}
   - component: {fileID: 353001563335484953}
+  - component: {fileID: 6650025695783237879}
   m_Layer: 0
   m_Name: EnemyFlyBomb
   m_TagString: Untagged
@@ -75,7 +76,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlyingEnemyKamikaze
   moveSpeed: 5
   rotationSpeed: 10
-  maxHealth: 100
+  maxHealth: 10
+  deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   gravityScale: -20
   stoppingDistance: 1.5
   pathUpdateInterval: 0.2
@@ -85,9 +87,10 @@ MonoBehaviour:
   acceleration: 12
   triggerDistance: 2
   chargeTime: 2
-  explosionRadius: 5
-  explosionDamage: 30
+  explosionRadius: 3
+  explosionDamage: 15
   explosionEffect: {fileID: 3226441933399632808, guid: 15b7298e89240544f8b91c664d354adb, type: 3}
+  sfx_Explosion: {fileID: 8300000, guid: 526ed997bf071984d893833c593eb331, type: 3}
   visualModel: {fileID: 689802079631502885}
   maxTiltAngle: 20
   tiltSmoothing: 6
@@ -132,6 +135,19 @@ MonoBehaviour:
   rend: {fileID: 1689703524166240047}
   resetColorTime: 0.1
   glowColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &6650025695783237879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5622630443738411306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93489be73a6d81b47b76d9c22f07ad29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::hitSfx
+  sfx_Hit: {fileID: 8300000, guid: aef3f9c1bc801344c8274706c9a15403, type: 3}
 --- !u!1 &6804691702759160821
 GameObject:
   m_ObjectHideFlags: 0

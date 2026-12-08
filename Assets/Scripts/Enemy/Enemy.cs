@@ -9,6 +9,7 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] protected float moveSpeed;
     [SerializeField] protected float rotationSpeed;
     [SerializeField] protected int maxHealth;
+    [SerializeField] protected ParticleSystem deathParticle;
 
     [Header("Gravity Settings")]
     [SerializeField] protected float gravityScale = -20f;
@@ -167,5 +168,7 @@ public abstract class Enemy : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        ParticalManger.instance.PlayPartical(deathParticle,transform.position);
     }
 }

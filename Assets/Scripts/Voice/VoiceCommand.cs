@@ -8,6 +8,7 @@ public class VoiceCommand : MonoBehaviour
 
     public event Action<float> fireBall;
     public event Action<float> thunder;
+    public event Action<float> bee;
 
     private string _prevPartial = "";
     private float _maxLevel;
@@ -41,6 +42,8 @@ public class VoiceCommand : MonoBehaviour
                 Star();
             else if (p.Contains("thunder") && !_prevPartial.Contains("thunder"))
                 Thunder();
+            else if (p.Contains("bee") && !_prevPartial.Contains("bee"))
+                Bee();
 
             _prevPartial = p;
             return;
@@ -54,7 +57,6 @@ public class VoiceCommand : MonoBehaviour
     {
         float loudness = micLevel.Level;
         float power = Mathf.InverseLerp(0.02f, 1f, loudness);
-        Debug.LogWarning("Fire " + loudness);
         fireBall?.Invoke(power);
         _maxLevel = 0f; 
     }
@@ -63,6 +65,13 @@ public class VoiceCommand : MonoBehaviour
         float loudness = micLevel.Level;
         float power = Mathf.InverseLerp(0.02f, 1f, loudness);
         thunder?.Invoke(power);
+        _maxLevel = 0f; 
+    }
+    private void Bee()
+    {
+        float loudness = micLevel.Level;
+        float power = Mathf.InverseLerp(0.02f, 1f, loudness);
+        bee?.Invoke(power);
         _maxLevel = 0f; 
     }
 
