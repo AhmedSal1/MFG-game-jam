@@ -19,7 +19,7 @@ public class FlyingEnemyKamikaze : Enemy
     [Tooltip("Must be larger than Trigger Distance.")]
     [SerializeField] private float explosionRadius = 5f;
     [SerializeField] private float explosionDamage = 30f;
-    [SerializeField] private GameObject explosionEffect;
+    [SerializeField] private ParticleSystem explosionEffect;
 
     [Header("Visuals")]
     [Tooltip("Child model of this object. The root is never touched.")]
@@ -133,7 +133,7 @@ public class FlyingEnemyKamikaze : Enemy
     private void Explode()
     {
         if (explosionEffect != null)
-            Instantiate(explosionEffect, transform.position, Quaternion.identity);
+            ParticalManger.instance.PlayPartical(explosionEffect,transform.position);
 
         Vector3 playerCenter = player.position + Vector3.up * attackHeight;
 
