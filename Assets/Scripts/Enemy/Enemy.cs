@@ -116,7 +116,7 @@ public abstract class Enemy : MonoBehaviour
         if(lookDirection.sqrMagnitude < 0.01f)
             lookDirection = GetDirectionToPlayer();
 
-        RotateTowards(lookDirection);
+        RotateTowards(GetLookDirection(horizontalVelocity));
     }
 
     protected void RotateTowards(Vector3 direction)
@@ -127,6 +127,16 @@ public abstract class Enemy : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
     }
 
+    protected virtual Vector3 GetLookDirection(Vector3 horizontalVelocity)
+    {
+        Vector3 lookDirection = horizontalVelocity;
+        lookDirection.y = 0;
+
+        if (lookDirection.sqrMagnitude < 0.01f)
+            lookDirection = GetDirectionToPlayer();
+
+        return lookDirection;
+    }
 
     // normalized direction to the player
     protected Vector3 GetDirectionToPlayer()

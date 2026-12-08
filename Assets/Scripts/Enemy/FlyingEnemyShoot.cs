@@ -23,8 +23,6 @@ public class FlyingEnemyShoot : Enemy
 
     [Header("Visuals")]
     [SerializeField] private Transform visualModel;
-    [SerializeField] private float maxTiltAngle = 20f;
-    [SerializeField] private float tiltSmoothing = 6f;
     [SerializeField] private float bobAmplitude = 0.25f;
     [SerializeField] private float bobFrequency = 2f;
 
@@ -101,8 +99,6 @@ public class FlyingEnemyShoot : Enemy
         Vector3 aimPosition = player.position + Vector3.up;
         Vector3 direction = (aimPosition - shootingPoint.position).normalized;
 
-        RotateTowards(direction);
-
         aimTimer += Time.deltaTime;
         if (aimTimer < aimDelay) return;
 
@@ -134,20 +130,15 @@ public class FlyingEnemyShoot : Enemy
         }
     }
 
+    protected override Vector3 GetLookDirection(Vector3 horizontalVelocity)
+    {
+        return GetDirectionToPlayer();
+    }
+
     private void UpdateVisuals()
     {
         if (visualModel == null)
             return;
-
-        Vector3 localVelocity = transform.InverseTransformDirection(smoothedVelocity);
-
-        float pitch = Mathf.Clamp(localVelocity.z / Mathf.Max(moveSpeed, 0.01f), -1f, 1f) * maxTiltAngle;
-
-        float roll = -Mathf.Clamp(localVelocity.x / Mathf.Max(moveSpeed, 0.01f), -1f, 1f) * maxTiltAngle;
-
-        Quaternion targetRotation = Quaternion.Euler(pitch, 0f, roll) * visualStartLocalRotation;
-
-        visualModel.localRotation = Quaternion.Slerp(visualModel.localRotation, targetRotation, tiltSmoothing * Time.deltaTime);
 
         float bob = Mathf.Sin(Time.time * bobFrequency + bobPhase) * bobAmplitude;
 
