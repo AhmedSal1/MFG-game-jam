@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3529142725935437461}
   - component: {fileID: 5434606375664491431}
   - component: {fileID: 9176287388699947061}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EnemyDummy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,9 +99,15 @@ MonoBehaviour:
   rotationSpeed: 10
   maxHealth: 200
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
+  modAdd: {fileID: 0}
+  mods: {fileID: 0}
+  healthGrowth: 10
+  damageGrowth: 5
   gravityScale: -20
   stoppingDistance: 1.5
   pathUpdateInterval: 0.2
+  coinReward: 5
+  expReward: 0
   canDie: 1
 --- !u!114 &9176287388699947061
 MonoBehaviour:
@@ -129,7 +135,7 @@ GameObject:
   - component: {fileID: 5599253029680974515}
   - component: {fileID: 4943735215004626441}
   - component: {fileID: 4682181186875033541}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}

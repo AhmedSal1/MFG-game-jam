@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3166430792254679152}
   - component: {fileID: 1080270333794774798}
   - component: {fileID: 255348634380351315}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 331883424905374422}
   - component: {fileID: 1220221372004863386}
   - component: {fileID: 6429055884221114839}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EnemyFly
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,9 +189,15 @@ MonoBehaviour:
   rotationSpeed: 10
   maxHealth: 200
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
+  modAdd: {fileID: 0}
+  mods: {fileID: 0}
+  healthGrowth: 10
+  damageGrowth: 5
   gravityScale: -20
   stoppingDistance: 1.5
   pathUpdateInterval: 0.2
+  coinReward: 5
+  expReward: 0
   hoverHeight: 3
   verticalSpeed: 2
   acceleration: 8
@@ -225,7 +231,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6930213839419540070}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}

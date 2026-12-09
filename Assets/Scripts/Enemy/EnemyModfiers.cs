@@ -12,6 +12,7 @@ public class EnemyModfiers : MonoBehaviour
         if(gameObject.activeInHierarchy)
         {
             StartCoroutine(callUpdateItem(modifire));
+            modifire.modifire.Start(gameObject);
         }
     }
     void OnDisable()
@@ -36,7 +37,7 @@ public class EnemyModfiers : MonoBehaviour
             
             elapsedTime += waitTime;
         }
-
+        modifire.modifire.Remove(gameObject);
         modfiers.Remove(modifire);
     }
 }

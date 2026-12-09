@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class FireBall : SpellAbstract
 {
-    [Header("Fireball")]
+    [Header("Assignables")]
     [SerializeField] private Transform attackPos;
     [SerializeField] private fireBallProjectile fireBallProj;
 

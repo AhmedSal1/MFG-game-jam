@@ -22,6 +22,8 @@ public class EnemyModifierAdd : MonoBehaviour
         {
             case modifier.Poison:
                 return new PoisonDamage();
+            case modifier.Freeze:
+                return new FreezeModifier();
             default:
                 return new PoisonDamage();
         }
@@ -29,5 +31,6 @@ public class EnemyModifierAdd : MonoBehaviour
 }
 public enum modifier
 {
-    Poison
+    Poison,
+    Freeze
 }

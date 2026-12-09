@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3370460596634430275}
   - component: {fileID: -3518523539345115771}
   - component: {fileID: -140165589292402421}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EnemyFlyShoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,6 +104,7 @@ MonoBehaviour:
   maxHealth: 1
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   modAdd: {fileID: 0}
+  mods: {fileID: 0}
   healthGrowth: 10
   damageGrowth: 5
   gravityScale: -20
@@ -111,6 +112,7 @@ MonoBehaviour:
   pathUpdateInterval: 0.2
   coinReward: 5
   expReward: 40
+  freezed: 0
   hoverHeight: 3
   verticalSpeed: 2
   acceleration: 8
@@ -192,7 +194,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1687264568846331597}
   - component: {fileID: 6442000820199510191}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -282,7 +284,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3486362988632640420}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -314,7 +316,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 918016883146828903}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ProjectilePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

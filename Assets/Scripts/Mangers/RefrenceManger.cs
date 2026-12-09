@@ -17,5 +17,6 @@ public class RefrenceManger : MonoBehaviour
     public GameObject mainCam;
 
     public LayerMask playerLayer;
+    public LayerMask enemyLayer;
     public LayerMask groundLayer;
 }

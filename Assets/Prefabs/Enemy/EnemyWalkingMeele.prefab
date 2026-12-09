@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 668306102467241547}
   - component: {fileID: 3604558534173749544}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 1805873931650157483}
   - component: {fileID: -1193184631903585513}
   - component: {fileID: -4361541517367321911}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EnemyWalkingMeele
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -194,6 +194,7 @@ MonoBehaviour:
   maxHealth: 1
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   modAdd: {fileID: 0}
+  mods: {fileID: 0}
   healthGrowth: 10
   damageGrowth: 5
   gravityScale: -20
@@ -201,6 +202,7 @@ MonoBehaviour:
   pathUpdateInterval: 0.2
   coinReward: 5
   expReward: 40
+  freezed: 0
   acceleration: 20
   directChaseDistance: 4
   attackReach: 1

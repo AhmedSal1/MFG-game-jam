@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 6454037357080321912}
   - component: {fileID: 1499700100497307665}
   - component: {fileID: 4614122793758617877}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EnemyWalkingShooter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,6 +104,7 @@ MonoBehaviour:
   maxHealth: 1
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   modAdd: {fileID: 0}
+  mods: {fileID: 0}
   healthGrowth: 10
   damageGrowth: 5
   gravityScale: -20
@@ -111,6 +112,7 @@ MonoBehaviour:
   pathUpdateInterval: 0.2
   coinReward: 5
   expReward: 40
+  freezed: 0
   acceleration: 20
   directChaseDistance: 12
   maxHeightDifference: 2.5
@@ -191,7 +193,7 @@ GameObject:
   - component: {fileID: 1462892457260111198}
   - component: {fileID: 2225437283257512029}
   - component: {fileID: 8011451142947725376}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: wizzard_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -303,7 +305,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2822972522814576951}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: shootingPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

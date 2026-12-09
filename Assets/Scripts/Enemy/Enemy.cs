@@ -46,6 +46,7 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
 
     // if the enemy should be affected by gravity, this can be overridden in derived classes
     protected virtual bool UseGravity => true;
+    public bool freezed = false;
 
     protected virtual void Awake()
     {
@@ -66,6 +67,8 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
     {
         FindPlayer();
         FindPlayerObj();
+
+        freezed = false;
     }
 
     protected virtual void ResetStats()
@@ -137,6 +140,15 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
 
     protected void MoveController(Vector3 horizontalVelocity)
     {
+        Vector3 lookDirection = horizontalVelocity;
+        lookDirection.y = 0;
+        if(lookDirection.sqrMagnitude < 0.01f)
+            lookDirection = GetDirectionToPlayer();
+        
+        RotateTowards(GetLookDirection(horizontalVelocity));
+        
+        if(freezed) return;
+
         if (UseGravity)
         {
             if (controller.isGrounded && verticalVelocity > 0)
@@ -154,12 +166,7 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
         if(agent.isOnNavMesh)
             agent.nextPosition = transform.position;
 
-        Vector3 lookDirection = horizontalVelocity;
-        lookDirection.y = 0;
-        if(lookDirection.sqrMagnitude < 0.01f)
-            lookDirection = GetDirectionToPlayer();
 
-        RotateTowards(GetLookDirection(horizontalVelocity));
     }
 
     protected void RotateTowards(Vector3 direction)

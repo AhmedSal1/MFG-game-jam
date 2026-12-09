@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 6650025695783237879}
   - component: {fileID: -8309070838055971513}
   - component: {fileID: 770482481224812086}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EnemyFlyBomb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81,6 +81,7 @@ MonoBehaviour:
   maxHealth: 1
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   modAdd: {fileID: 0}
+  mods: {fileID: 0}
   healthGrowth: 10
   damageGrowth: 5
   gravityScale: -20
@@ -88,6 +89,7 @@ MonoBehaviour:
   pathUpdateInterval: 0.2
   coinReward: 5
   expReward: 40
+  freezed: 0
   hoverHeight: 3
   attackHeight: 1
   diveDistance: 6
@@ -191,7 +193,7 @@ GameObject:
   - component: {fileID: 689802079631502885}
   - component: {fileID: 1689703524166240047}
   - component: {fileID: 104523793663664667}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BombEnemy_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
