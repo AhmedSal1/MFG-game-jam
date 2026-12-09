@@ -10,6 +10,8 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
     [SerializeField] protected float rotationSpeed;
     [SerializeField] protected int maxHealth;
     [SerializeField] protected ParticleSystem deathParticle;
+    public EnemyModifierAdd modAdd;
+    public EnemyModfiers mods;
 
     [Header("Difficulty Scaling")]
     [SerializeField] protected float healthGrowth = 10f;
@@ -51,6 +53,8 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
         baseMaxHealth = maxHealth;
         controller = GetComponent<CharacterController>();
         agent = GetComponent<NavMeshAgent>();
+        modAdd = GetComponent<EnemyModifierAdd>();
+        mods = GetComponent<EnemyModfiers>();
 
         agent.updatePosition = false;
         agent.updateRotation = false;

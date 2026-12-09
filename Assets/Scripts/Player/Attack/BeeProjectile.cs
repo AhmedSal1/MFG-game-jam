@@ -126,6 +126,7 @@ public class BeeProjectile : MonoBehaviour
         if(enemy != null)
         {
             enemy.TakeDamage((int)damage);
+            enemy.modAdd.AddModifier(enemy.mods,enemy.modAdd.AssignModifier(modifier.Poison));
             die();
         }
     }

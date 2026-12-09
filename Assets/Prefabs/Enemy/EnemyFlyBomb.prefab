@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 3967617761988256749}
   - component: {fileID: 353001563335484953}
   - component: {fileID: 6650025695783237879}
+  - component: {fileID: -8309070838055971513}
+  - component: {fileID: 770482481224812086}
   m_Layer: 0
   m_Name: EnemyFlyBomb
   m_TagString: Untagged
@@ -78,6 +80,7 @@ MonoBehaviour:
   rotationSpeed: 10
   maxHealth: 1
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
+  modAdd: {fileID: 0}
   healthGrowth: 10
   damageGrowth: 5
   gravityScale: -20
@@ -152,6 +155,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::hitSfx
   sfx_Hit: {fileID: 8300000, guid: aef3f9c1bc801344c8274706c9a15403, type: 3}
+--- !u!114 &-8309070838055971513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5622630443738411306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e608923b347287a4a9f52c5cd4b23ec4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyModifierAdd
+--- !u!114 &770482481224812086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5622630443738411306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ece258dc2d7882b448f7a4d12d107432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyModfiers
+  modfiers: []
 --- !u!1 &6804691702759160821
 GameObject:
   m_ObjectHideFlags: 0
