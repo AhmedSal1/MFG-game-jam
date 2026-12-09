@@ -21,6 +21,7 @@ public abstract class Enemy : MonoBehaviour
     public event Action onHit;
 
     protected int currentHealth;
+    protected GameObject playerObj;
     protected Transform player;
     protected CharacterController controller;
     protected NavMeshAgent agent;
@@ -46,6 +47,7 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void OnEnable()
     {
         FindPlayer();
+        FindPlayerObj();
     }
 
     private void FindPlayer()
@@ -56,6 +58,11 @@ public abstract class Enemy : MonoBehaviour
             player = playerObj.transform;
         else
             Debug.LogError($"{name}: no object found");
+    }
+
+    private void FindPlayerObj()
+    {
+        playerObj = RefrenceManger.Instance.player;
     }
 
     protected virtual void Update()

@@ -113,8 +113,19 @@ public class WalkingEnemy : Enemy
     {
         hitPending = false;
 
-        if (sameHeight && gap <= attackReach + hitTolerance && DataManager.Instance != null)
-            DataManager.Instance.Health = Mathf.Max(0f, DataManager.Instance.Health - attackDamage);
+        if (sameHeight && gap <= attackReach + hitTolerance)
+        {
+            if(playerObj != null)
+            {
+                PlayerHealth health = playerObj.GetComponent<PlayerHealth>();
+
+                if (health != null)
+                {
+                    health.takeDamage(attackDamage);
+                }
+            } 
+        }
+            
     }
 
     private void UpdateVisuals()
