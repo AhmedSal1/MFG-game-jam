@@ -10,9 +10,12 @@ public class RefrenceManger : MonoBehaviour
         Instance = this;
 
         player = GameObject.FindGameObjectWithTag("Player");
+        mainCam = Camera.main.gameObject;
     }
 
     public GameObject player;
+    public GameObject mainCam;
 
     public LayerMask playerLayer;
+    public LayerMask groundLayer;
 }

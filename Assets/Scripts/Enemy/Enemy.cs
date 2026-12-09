@@ -152,6 +152,7 @@ public abstract class Enemy : MonoBehaviour
     {
         currentHealth -= damage;
         onHit?.Invoke();
+        DamagePopUpGenerator.instance.CreatePopUp(transform.position,damage.ToString(),Color.white);
         if (currentHealth <= 0)
             Die();
     }

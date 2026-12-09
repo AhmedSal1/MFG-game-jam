@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3924339263977831085}
   - component: {fileID: 2973689709206928723}
   - component: {fileID: 260443563883645830}
+  - component: {fileID: 6454037357080321912}
   m_Layer: 0
   m_Name: EnemyWalkingShooter
   m_TagString: Untagged
@@ -34,7 +35,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2822972522814576951}
-  - {fileID: 7189234321746856814}
+  - {fileID: 1462892457260111198}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &2690460993232664794
@@ -98,7 +99,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WalikingEnemyShooter
   moveSpeed: 5
   rotationSpeed: 10
-  maxHealth: 200
+  maxHealth: 50
+  deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   gravityScale: -20
   stoppingDistance: 1.5
   pathUpdateInterval: 0.2
@@ -113,9 +115,9 @@ MonoBehaviour:
   projectileSpeed: 15
   projectileScale: 1
   projectileDamage: 10
-  fireRate: 2
+  fireRate: 0.67
   aimDelay: 0.3
-  visualModel: {fileID: 7189234321746856814}
+  visualModel: {fileID: 1462892457260111198}
   recoilDistance: 0.15
   recoilDuration: 0.15
 --- !u!114 &260443563883645830
@@ -130,10 +132,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79741ea992c913f4fae39e7cf04930d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
-  rend: {fileID: 0}
+  rend: {fileID: 2225437283257512029}
   resetColorTime: 0.1
   glowColor: {r: 1, g: 1, b: 1, a: 1}
---- !u!1 &5989810333772832022
+--- !u!114 &6454037357080321912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5338165154376191473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93489be73a6d81b47b76d9c22f07ad29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::hitSfx
+  sfx_Hit: {fileID: 8300000, guid: aef3f9c1bc801344c8274706c9a15403, type: 3}
+--- !u!1 &5456048043516849097
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -141,38 +156,39 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7189234321746856814}
-  - component: {fileID: 5841469953946251296}
+  - component: {fileID: 1462892457260111198}
+  - component: {fileID: 2225437283257512029}
+  - component: {fileID: 8011451142947725376}
   m_Layer: 0
-  m_Name: Visual
+  m_Name: wizzard_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7189234321746856814
+--- !u!4 &1462892457260111198
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5989810333772832022}
+  m_GameObject: {fileID: 5456048043516849097}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.913, z: 0}
+  m_LocalPosition: {x: 0, y: 0.627, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7823780786307871357}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &5841469953946251296
+--- !u!212 &2225437283257512029
 SpriteRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5989810333772832022}
+  m_GameObject: {fileID: 5456048043516849097}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -214,16 +230,38 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9057730662662458018, guid: b7713ee94fc9c6e42b5f7ee8853f6599, type: 3}
+  m_Sprite: {fileID: -377367073, guid: 4621de6191a8c16439667cbf26de6e98, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 8, y: 20.078432}
+  m_Size: {x: 1.171875, y: 1.171875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &8011451142947725376
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5456048043516849097}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0d49ae3f93a124241ba4473e23bedc32, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7325168141011703375
 GameObject:
   m_ObjectHideFlags: 0

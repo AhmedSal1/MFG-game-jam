@@ -72,7 +72,7 @@ GameObject:
   - component: {fileID: 5998585222203978391}
   - component: {fileID: 6274656778403276311}
   m_Layer: 5
-  m_Name: Image
+  m_Name: CrossHair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87,8 +87,8 @@ RectTransform:
   m_GameObject: {fileID: 797930794378961331}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.10733, y: 0.10733, z: 0.10733}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.05, y: 0.05, z: 0.05}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6183855665166262824}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -125,7 +125,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -105561490, guid: e77fde15a9f76f14a85bbfc90171065b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -760,6 +760,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+  playerHit: {fileID: 8300000, guid: f447cc9a373b1b94db2759aff1be50bb, type: 3}
+  hitShake: {fileID: 11400000, guid: b7f62025563227f4087102cefde4dd96, type: 2}
 --- !u!1 &2557773804931269101
 GameObject:
   m_ObjectHideFlags: 0
@@ -1308,12 +1310,12 @@ MonoBehaviour:
   imagePrefab: {fileID: 6576973494729923490, guid: 62a148260383abd4eadff2e145a3b7a0, type: 3}
   attackPos: {fileID: 2808636599866139166}
   beeProjectile: {fileID: 4055685004648636411, guid: 98e6a0fbd0133f9458dd26eb47ee0843, type: 3}
-  sfx_BeeLunch: {fileID: 8300000, guid: 70f4ef0ea090cec4485d17f8a94ff134, type: 3}
+  sfx_BeeLunch: {fileID: 8300000, guid: 96dcda9157beec242a149039484b2caf, type: 3}
   attackCoolDown: 6
   maxProjectileSpeed: 20
-  minProjectileSpeed: 4
-  minProjectileScale: 0.5
-  maxProjectileScale: 3
+  minProjectileSpeed: 10
+  minProjectileScale: 1
+  maxProjectileScale: 5
   minProjectileDamage: 25
   maxProjectileDamage: 40
 --- !u!1 &8196623868058404230
