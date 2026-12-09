@@ -2,6 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
+public interface IDifficultyScalable
+{
+    void ApplyDifficulty(float difficulty, float multiplier);
+}
+
 public class EnemySpawner : MonoBehaviour
 {
     [System.Serializable]
@@ -19,8 +24,11 @@ public class EnemySpawner : MonoBehaviour
     public float baseSpawnInterval = 1f;
     public int baseEnemiesPerSpawn = 2;
     public int baseMaxAlive = 35;
+    public float difficultyIncrease = 1f;
 
+    float difficultyTimer = 120f;
 
+    float difficultyIncreaseTime;
     float timer;
     int aliveCount;
 
@@ -28,8 +36,21 @@ public class EnemySpawner : MonoBehaviour
     int EnemiesPerSpawn => Mathf.Max(1, Mathf.RoundToInt(baseEnemiesPerSpawn * (difficulty * 0.5f)));
     int MaxAlive => Mathf.RoundToInt(baseMaxAlive * difficulty);
 
+    private void Start()
+    {
+        difficultyIncreaseTime = difficultyTimer;
+    }
+
     void Update()
     {
+        difficultyTimer -= Time.deltaTime;
+
+        if(difficultyTimer <= 0f)
+        {
+            difficultyTimer = difficultyIncreaseTime;
+            difficulty += difficultyIncrease;
+        }
+
         timer += Time.deltaTime;
 
         while (timer >= SpawnInterval)
@@ -57,6 +78,9 @@ public class EnemySpawner : MonoBehaviour
 
         GameObject enemy = ObjectPoolingManger.SpawnObject(prefab, pos, Quaternion.identity);
         aliveCount++;
+
+        foreach(var scalable in enemy.GetComponents<IDifficultyScalable>())
+            scalable.ApplyDifficulty(difficulty, 1f);
 
         if (!enemy.TryGetComponent(out SpawnedEnemy tracker))
             tracker = enemy.AddComponent<SpawnedEnemy>();

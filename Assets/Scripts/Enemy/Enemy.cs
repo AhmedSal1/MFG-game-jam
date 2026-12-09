@@ -3,13 +3,17 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(CharacterController))]
-public abstract class Enemy : MonoBehaviour
+public abstract class Enemy : MonoBehaviour, IDifficultyScalable
 {
     [Header("Enemy Stats")]
     [SerializeField] protected float moveSpeed;
     [SerializeField] protected float rotationSpeed;
     [SerializeField] protected int maxHealth;
     [SerializeField] protected ParticleSystem deathParticle;
+
+    [Header("Difficulty Scaling")]
+    [SerializeField] protected float healthGrowth = 10f;
+    [SerializeField] protected float damageGrowth = 5f;
 
     [Header("Gravity Settings")]
     [SerializeField] protected float gravityScale = -20f;
@@ -18,8 +22,17 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] protected float stoppingDistance = 1.5f;
     [SerializeField] protected float pathUpdateInterval = 0.2f;
 
+    [Header("Rewards")]
+    [SerializeField] protected int coinReward = 5;
+    [SerializeField] protected float expReward;
+
+    public event Action<Enemy> onDeath;
+    protected bool isDead;
+
     public event Action onHit;
 
+    protected int baseMaxHealth;
+    protected float damageMultipliers { get; private set; } = 1f;
     protected int currentHealth;
     protected GameObject playerObj;
     protected Transform player;
@@ -35,6 +48,7 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void Awake()
     {
         currentHealth = maxHealth;
+        baseMaxHealth = maxHealth;
         controller = GetComponent<CharacterController>();
         agent = GetComponent<NavMeshAgent>();
 
@@ -48,6 +62,23 @@ public abstract class Enemy : MonoBehaviour
     {
         FindPlayer();
         FindPlayerObj();
+    }
+
+    protected virtual void ResetStats()
+    {
+        damageMultipliers = 1f;
+        maxHealth = baseMaxHealth;
+        currentHealth = maxHealth;
+    }
+
+    public virtual void ApplyDifficulty(float difficulty, float multiplier)
+    {
+        float growth = Mathf.Max(0f, difficulty * multiplier);
+
+        maxHealth = Mathf.Max(1, Mathf.RoundToInt(baseMaxHealth * (growth * healthGrowth)));
+        currentHealth = maxHealth;
+
+        damageMultipliers = growth * damageGrowth;
     }
 
     private void FindPlayer()
@@ -157,6 +188,8 @@ public abstract class Enemy : MonoBehaviour
     // Method to handle taking damage
     public virtual void TakeDamage(int damage)
     {
+        if (isDead) return;
+
         currentHealth -= damage;
         onHit?.Invoke();
         DamagePopUpGenerator.instance.CreatePopUp(transform.position,damage.ToString(),Color.white);
@@ -166,17 +199,24 @@ public abstract class Enemy : MonoBehaviour
 
     // Method to handle enemy death
 
-    protected virtual void Die()
+    protected virtual void Die(bool killedByPlayer = true)
     {
-        if(ObjectPoolingManger.IsPooled(gameObject))
+        if (isDead) return;
+        isDead = true;
+
+        if (killedByPlayer && DataManager.Instance != null)
         {
-            ObjectPoolingManger.ReturnObjectToPool(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
+            DataManager.Instance.AddCoin(coinReward);
+            DataManager.Instance.addExp(expReward);
         }
 
-        ParticalManger.instance.PlayPartical(deathParticle,transform.position);
+        onDeath?.Invoke(this);
+
+        if (ObjectPoolingManger.IsPooled(gameObject))
+            ObjectPoolingManger.ReturnObjectToPool(gameObject);
+        else
+            Destroy(gameObject);
+
+        ParticalManger.instance.PlayPartical(deathParticle, transform.position);
     }
 }

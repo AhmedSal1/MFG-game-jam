@@ -7,12 +7,18 @@ public class DataManager : MonoBehaviour
     [Header("Player config")]
     public float moveSpeed = 5;
     public float accel = 30f;
-    public float rollSpeed = 15;
-    public float rollDuration = 0.3f;
-    public float RollCooldown = 0.5f;
     public float Attack = 1f;
     public float AttackSpeed = 1f;
     public float Health = 100f;
+
+    [Header("Main things")]
+    public int key;
+    public int coin;
+    public int playerLevel;
+    public float statsBoost = 1.25f;
+    public float exp;
+    public float expNeeded;
+    public float expGrowth;
 
     [Header("Rarity Weight")]
     public float commonWeight = 50f;
@@ -38,9 +44,6 @@ public class DataManager : MonoBehaviour
     {
         moveSpeed = 5;
         accel = 30f;
-        rollSpeed = 15;
-        rollDuration = 0.3f;
-        RollCooldown = 0.5f;
         Attack = 1f;
         AttackSpeed = 1f;
         Health = 100f;
@@ -66,5 +69,77 @@ public class DataManager : MonoBehaviour
                 accel += value;
                 break;
         }
+    }
+
+    public void AddKey()
+    {
+        key += 1;
+    }
+
+    public void AddCoin(int amount)
+    {
+        coin += amount;
+    }
+
+    public void addExp(float amount)
+    {
+        exp += amount;
+
+        CheckForLevelUp();
+    }
+
+    public void CheckForLevelUp()
+    {
+        if(exp >= expNeeded)
+        {
+            playerLevel += 1;
+
+            if (exp > expNeeded)
+            {
+                exp = exp - expNeeded;
+            }
+            else
+            {
+                exp = 0;
+            }
+
+            BoostStats(statsBoost);
+            MoreExpNeeded(expGrowth);
+        }
+    }
+
+    public void MoreExpNeeded(float amount)
+    {
+        expNeeded *= amount;
+    }
+
+    public void BoostStats(float amount)
+    {
+        Attack *= amount;
+        Health *= amount;
+    }
+
+    public bool TryRemoveCoin(int amount)
+    {
+        if(coin < 0) return false;
+
+        if(coin < amount) return false;
+
+        return true;
+    }
+
+    public void RemoveCoin(int amount)
+    {
+        if(coin < 0) coin = 0;
+
+        if (TryRemoveCoin(amount))
+        {
+            coin -= amount;
+        }
+        else
+        {
+            Debug.Log("NotEnoughCoin");
+        }
+        
     }
 }

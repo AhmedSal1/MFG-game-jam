@@ -14,12 +14,4 @@ public class DummyEnemy : Enemy
         if (direction != Vector3.zero)
             transform.rotation = Quaternion.LookRotation(direction.normalized);
     }
-
-    protected override void Die()
-    {
-        if (canDie)
-            base.Die();
-        else
-            currentHealth = maxHealth;
-    }
 }

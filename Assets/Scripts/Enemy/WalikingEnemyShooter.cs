@@ -29,6 +29,7 @@ public class WalikingEnemyShooter : Enemy
     private Vector3 visualStartLocalPos;
     private Vector3 smoothedVelocity;
 
+    private float baseProjectileDamage;
     private float nextShotTime;
     private float aimTimer;
     private float lastShotTime;
@@ -38,6 +39,8 @@ public class WalikingEnemyShooter : Enemy
     protected override void Awake()
     {
         base.Awake();
+
+        baseProjectileDamage = projectileDamage;
 
         agent.stoppingDistance = 0f;
 
@@ -57,6 +60,18 @@ public class WalikingEnemyShooter : Enemy
 
         if (visualModel != null)
             visualModel.localPosition = visualStartLocalPos;
+    }
+
+    protected override void ResetStats()
+    {
+        base.ResetStats();
+        projectileDamage = baseProjectileDamage;
+    }
+
+    public override void ApplyDifficulty(float difficulty, float multiplier)
+    {
+        base.ApplyDifficulty(difficulty, multiplier);
+        projectileDamage = baseProjectileDamage * multiplier;
     }
 
     protected override void Move()
@@ -127,8 +142,8 @@ public class WalikingEnemyShooter : Enemy
     {
         if (projectile == null) return;
 
-        GameObject bullet = Instantiate(projectile, shootingPoint.position, Quaternion.LookRotation(direction));
-        bullet.transform.localScale *= projectileScale;
+        GameObject bullet = ObjectPoolingManger.SpawnObject(projectile, shootingPoint.position, Quaternion.LookRotation(direction));
+        bullet.transform.localScale = projectile.transform.localScale * projectileScale;
 
         EnemyProjectile projectileComponent = bullet.GetComponent<EnemyProjectile>();
 

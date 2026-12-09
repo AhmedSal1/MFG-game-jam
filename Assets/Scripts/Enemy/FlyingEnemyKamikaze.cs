@@ -34,6 +34,7 @@ public class FlyingEnemyKamikaze : Enemy
     [SerializeField] private float maxScaleMultiplier = 1.4f;
     [SerializeField] private float shakeAmount = 0.1f;
 
+    private float baseExplosionDamage;
     private Vector3 smoothedVelocity;
     private Vector3 visualStartLocalPosition;
     private Quaternion visualStartLocalRotation;
@@ -48,6 +49,8 @@ public class FlyingEnemyKamikaze : Enemy
     protected override void Awake()
     {
         base.Awake();
+
+        baseExplosionDamage = explosionDamage;
 
         agent.enabled = false;
         bobPhase = Random.value * Mathf.PI * 2f;
@@ -81,6 +84,18 @@ public class FlyingEnemyKamikaze : Enemy
             visualModel.localRotation = visualStartLocalRotation;
             visualModel.localScale = visualStartLocalScale;
         }
+    }
+
+    protected override void ResetStats()
+    {
+        base.ResetStats();
+        explosionDamage = baseExplosionDamage;
+    }
+
+    public override void ApplyDifficulty(float difficulty, float multiplier)
+    {
+        base.ApplyDifficulty(difficulty, multiplier);
+        explosionDamage = baseExplosionDamage * multiplier;
     }
 
     protected override void Move()
@@ -147,7 +162,7 @@ public class FlyingEnemyKamikaze : Enemy
                 health.takeDamage(explosionDamage);
             }
         }
-        Die();
+        Die(false);
     }
 
     private void UpdateVisuals()

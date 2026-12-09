@@ -14,6 +14,7 @@ public class WalkingEnemy : Enemy
     [SerializeField] private float attackDamage = 10f;
     [SerializeField] private float hitDelay = 0.2f;
     [SerializeField] private float attackInterval = 0.8f;
+    [SerializeField] private float baseAttackDamage;
 
     [Header("Visuals")]
     [SerializeField] private Transform visualModel;
@@ -36,6 +37,8 @@ public class WalkingEnemy : Enemy
     protected override void Awake()
     {
         base.Awake();
+
+        baseAttackDamage = attackDamage;
 
         agent.stoppingDistance = 0f;
 
@@ -63,6 +66,19 @@ public class WalkingEnemy : Enemy
             visualModel.localPosition = visualStartLocalPosition;
             visualModel.localRotation = visualStartLocalRotation;
         }
+    }
+
+    protected override void ResetStats()
+    {
+        base.ResetStats();
+
+        attackDamage = baseAttackDamage;
+    }
+
+    public override void ApplyDifficulty(float difficulty, float multiplier)
+    {
+        base.ApplyDifficulty(difficulty, multiplier);
+        attackDamage  = baseAttackDamage * multiplier;
     }
 
     protected override void Move()

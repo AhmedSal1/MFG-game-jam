@@ -13,6 +13,7 @@ public class InputManger : MonoBehaviour
     public static bool JumpWasPressed;
     public static bool JumpIsHeld;
     public static bool JumpWasReleased;
+    public static bool interactWasPressed;
 
     public static bool rollWasPressed;
 
@@ -22,7 +23,7 @@ public class InputManger : MonoBehaviour
     InputAction _pauseAction;
     InputAction _mouseAction;
     InputAction _scrollAction;
-
+    InputAction _interactAction;
 
     private void Awake()
     {
@@ -39,6 +40,8 @@ public class InputManger : MonoBehaviour
         _rollAction = playerInput.actions["Roll"];
 
         _scrollAction = playerInput.actions["Scroll"];
+
+        _interactAction = playerInput.actions["Interact"];
     }
 
     private void Update()
@@ -56,5 +59,7 @@ public class InputManger : MonoBehaviour
         rollWasPressed = _rollAction.WasPressedThisFrame();
 
         pauseWasPressed = _pauseAction.WasPressedThisFrame();
+
+        interactWasPressed = _interactAction.WasPressedThisFrame();
     }
 }

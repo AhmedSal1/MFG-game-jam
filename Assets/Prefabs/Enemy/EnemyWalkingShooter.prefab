@@ -99,11 +99,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WalikingEnemyShooter
   moveSpeed: 5
   rotationSpeed: 10
-  maxHealth: 50
+  maxHealth: 1
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
+  healthGrowth: 10
+  damageGrowth: 5
   gravityScale: -20
   stoppingDistance: 1.5
   pathUpdateInterval: 0.2
+  coinReward: 5
+  expReward: 40
   acceleration: 20
   directChaseDistance: 12
   maxHeightDifference: 2.5

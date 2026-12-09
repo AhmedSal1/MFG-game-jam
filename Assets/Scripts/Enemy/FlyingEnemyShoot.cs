@@ -33,6 +33,7 @@ public class FlyingEnemyShoot : Enemy
     private Vector3 visualStartLocalPosition;
     private Quaternion visualStartLocalRotation;
 
+    private float baseProjectileDamage;
     private float bobPhase;
     private float nextShotTime;
     private float aimTimer;
@@ -42,6 +43,8 @@ public class FlyingEnemyShoot : Enemy
     protected override void Awake()
     {
         base.Awake();
+
+        baseProjectileDamage = projectileDamage;
 
         agent.enabled = false;
 
@@ -88,6 +91,18 @@ public class FlyingEnemyShoot : Enemy
         HandleShooting(distance);
 
         UpdateVisuals();
+    }
+
+    protected override void ResetStats()
+    {
+        base.ResetStats();
+        projectileDamage = baseProjectileDamage;
+    }
+
+    public override void ApplyDifficulty(float difficulty, float multiplier)
+    {
+        base.ApplyDifficulty(difficulty, multiplier);
+        projectileDamage = baseProjectileDamage * multiplier;
     }
 
     private void HandleShooting(float distance)
