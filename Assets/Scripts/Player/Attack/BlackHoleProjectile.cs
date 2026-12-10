@@ -19,7 +19,7 @@ public class BlackHoleProjectile : MonoBehaviour
         canAttack = true;
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerStay(Collider other)
     {
         if(other.TryGetComponent<Enemy>(out Enemy enemy) && canAttack)
         {

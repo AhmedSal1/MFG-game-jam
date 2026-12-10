@@ -13,6 +13,7 @@ public class VoiceCommand : MonoBehaviour
     public event Action<float> blackHole;
     public event Action<float> shockWave;
     public event Action<float> tornado;
+    public event Action<float> Aegis;
 
     private string _prevPartial = "";
     private float _maxLevel;
@@ -56,6 +57,8 @@ public class VoiceCommand : MonoBehaviour
                 ShockWave();            
             else if (p.Contains("tornado") && !_prevPartial.Contains("tornado"))
                 Tornado();
+            else if (p.Contains("aegis") && !_prevPartial.Contains("aegis"))
+                aegis();
 
             _prevPartial = p;
             return;
@@ -70,6 +73,13 @@ public class VoiceCommand : MonoBehaviour
         float loudness = micLevel.Level;
         float power = Mathf.InverseLerp(0.02f, 1f, loudness);
         fireBall?.Invoke(power);
+        _maxLevel = 0f; 
+    }       
+    private void aegis()
+    {
+        float loudness = micLevel.Level;
+        float power = Mathf.InverseLerp(0.02f, 1f, loudness);
+        Aegis?.Invoke(power);
         _maxLevel = 0f; 
     }    
     private void Tornado()

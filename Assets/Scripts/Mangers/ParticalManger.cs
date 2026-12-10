@@ -32,6 +32,13 @@ public class ParticalManger : MonoBehaviour
         var main = thePartical.main;
         main.startSize = scale;
         StartCoroutine(killAfter(thePartical));
+    }    
+    public void PlayPartical(ParticleSystem partical,Transform pos,float time, float scale)
+    {
+        ParticleSystem thePartical = ObjectPoolingManger.SpawnObject(partical,pos, partical.transform.rotation);
+        var main = thePartical.main;
+        main.startLifetime = time;
+        StartCoroutine(killAfter(thePartical));
     }
     IEnumerator killAfter(ParticleSystem partical)
     {

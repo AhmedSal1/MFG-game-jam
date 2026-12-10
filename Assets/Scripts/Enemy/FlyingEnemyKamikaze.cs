@@ -154,11 +154,12 @@ public class FlyingEnemyKamikaze : Enemy
         Vector3 playerCenter = player.position + Vector3.up * attackHeight;
         SoundFXManger.Instance.PlaySoundFXClip(sfx_Explosion,transform.position,1,true);
 
-        RaycastHit[] hits = Physics.SphereCastAll(transform.position,explosionRadius,transform.forward);
+        RaycastHit[] hits = Physics.SphereCastAll(transform.position,explosionRadius,transform.forward,0);
         foreach (var hit in hits)
         {
             if(hit.collider.TryGetComponent<PlayerHealth>(out PlayerHealth health))
             {
+                Debug.Log(hit.collider);
                 health.takeDamage(explosionDamage);
             }
         }

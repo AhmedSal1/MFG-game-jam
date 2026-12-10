@@ -1,4 +1,5 @@
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,8 @@ public abstract class SpellAbstract : MonoBehaviour
     [SerializeField] protected GameObject playerCam;
     [SerializeField] private Transform groupImage;
     [SerializeField] private Image imagePrefab;
+    [SerializeField] private string spellName;
+    [SerializeField] private TextMeshProUGUI spellText;
 
     bool canAttack;
     Image image;
@@ -27,7 +30,7 @@ public abstract class SpellAbstract : MonoBehaviour
     {
         image.rectTransform.localScale = Vector3.one;
         image.rectTransform.DOScale(2, 0.2f);
-
+        spellText.text = spellName;
         Subscribe();
     }
 
