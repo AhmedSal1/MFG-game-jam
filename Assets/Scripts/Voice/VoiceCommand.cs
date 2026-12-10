@@ -10,6 +10,7 @@ public class VoiceCommand : MonoBehaviour
     public event Action<float> thunder;
     public event Action<float> bee;
     public event Action<float> freeze;
+    public event Action<float> blackHole;
 
     private string _prevPartial = "";
     private float _maxLevel;
@@ -47,6 +48,8 @@ public class VoiceCommand : MonoBehaviour
                 Bee();
             else if (p.Contains("freeze") && !_prevPartial.Contains("freeze"))
                 Freeze();
+            else if (p.Contains("black hole") && !_prevPartial.Contains("black hole"))
+                BlackHole();
 
             _prevPartial = p;
             return;
@@ -68,6 +71,13 @@ public class VoiceCommand : MonoBehaviour
         float loudness = micLevel.Level;
         float power = Mathf.InverseLerp(0.02f, 1f, loudness);
         thunder?.Invoke(power);
+        _maxLevel = 0f; 
+    }
+    private void BlackHole()
+    {
+        float loudness = micLevel.Level;
+        float power = Mathf.InverseLerp(0.02f, 1f, loudness);
+        blackHole?.Invoke(power);
         _maxLevel = 0f; 
     }
     private void Bee()
