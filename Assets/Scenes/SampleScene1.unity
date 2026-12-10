@@ -528,17 +528,9 @@ PrefabInstance:
       propertyPath: spawner
       value: 
       objectReference: {fileID: 1270713897}
-    - target: {fileID: 323555118320540807, guid: 770efa1c5b0d76b4a9db5a0bfb77eb09, type: 3}
-      propertyPath: statMultiplier
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 466383222007564109, guid: 770efa1c5b0d76b4a9db5a0bfb77eb09, type: 3}
       propertyPath: m_Name
       value: Shrine
-      objectReference: {fileID: 0}
-    - target: {fileID: 466383222007564109, guid: 770efa1c5b0d76b4a9db5a0bfb77eb09, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1361398548300300923, guid: 770efa1c5b0d76b4a9db5a0bfb77eb09, type: 3}
       propertyPath: m_LocalPosition.x

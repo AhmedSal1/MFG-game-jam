@@ -98,6 +98,9 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -218,7 +221,7 @@ MonoBehaviour:
     minDifficulty: 0
   - prefab: {fileID: 5338165154376191473, guid: 7dad4ef22445f0b4e9fb32bfe2a9b23c, type: 3}
     weight: 3
-    minDifficulty: 0
+    minDifficulty: 1
   difficulty: 1
   spawnRadius: 80
   baseSpawnInterval: 2
@@ -270,7 +273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   timerText: {fileID: 0}
-  startTime: 300
+  startTime: 600
   startOnAwake: 1
   onTimerEnd:
     m_PersistentCalls:
@@ -409,6 +412,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 089e2b6a43a0a4042851b09ef93640d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParticalManger
+--- !u!1 &5487141676387620453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7390825470531818365}
+  - component: {fileID: 1359230247361542389}
+  m_Layer: 0
+  m_Name: ReachableArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7390825470531818365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5487141676387620453}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -47, y: 0, z: 15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5218592200882256109}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1359230247361542389
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5487141676387620453}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 500, y: 300, z: 500}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6788619511882156474
 GameObject:
   m_ObjectHideFlags: 0
@@ -484,6 +540,7 @@ Transform:
   m_Children:
   - {fileID: 8473179489490945607}
   - {fileID: 8610959798644514770}
+  - {fileID: 5218592200882256109}
   - {fileID: 1618171177401592581}
   - {fileID: 4153449028967074244}
   - {fileID: 3296629833352095281}
@@ -570,6 +627,68 @@ MonoBehaviour:
   m_DefaultActionMap: Movement
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!1 &8396729409529993353
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5218592200882256109}
+  - component: {fileID: 6059733238125997404}
+  m_Layer: 0
+  m_Name: MapSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5218592200882256109
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8396729409529993353}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7390825470531818365}
+  m_Father: {fileID: 6776312342424790896}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6059733238125997404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8396729409529993353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa1e7808d97f1b48b1c2e551762f7a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapSpawner
+  player: {fileID: 0}
+  areaMask: -1
+  minDistanceFromPlayer: 15
+  minDistanceBetweenObjects: 8
+  maxAttempts: 50
+  requireReachable: 1
+  reachabilityOrigin: {fileID: 7390825470531818365}
+  spawnZones: []
+  excludedZones: []
+  shrinePrefab: {fileID: 466383222007564109, guid: 770efa1c5b0d76b4a9db5a0bfb77eb09, type: 3}
+  maxShrines: 3
+  delayBetweenShrines: 3
+  chestPrefab: {fileID: 8628815094904745617, guid: 46bd8034543893340be071007df2671a, type: 3}
+  initialChests: 5
+  minChestsOnOpen: 3
+  maxChestsOnOpen: 3
+  maxActiveChests: 30
 --- !u!1 &8981955624216705286
 GameObject:
   m_ObjectHideFlags: 0

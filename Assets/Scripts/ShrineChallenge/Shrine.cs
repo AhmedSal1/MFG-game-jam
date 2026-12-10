@@ -15,12 +15,28 @@ public class Shrine : MonoBehaviour, IInteractable
     public float minDistanceBetweenEnemies = 2.5f;
     public int maxAttemptsForEnemy = 30;
 
+    [Header("Completion")]
+    public float destroyDelay = 0f;
+
+    public event System.Action<Shrine> onCompleted;
+
     readonly List<Enemy> spawnedEnemies = new List<Enemy>();
     bool activated;
 
+    private void OnEnable()
+    {
+        activated = false;
+        spawnedEnemies.Clear();
+
+        if (spawner == null)
+        {
+            spawner = FindFirstObjectByType<EnemySpawner>();
+        }
+    }
+
     public void Interact()
     {
-        if(activated) return;
+        if (activated) return;
 
         Activate();
     }
@@ -28,19 +44,20 @@ public class Shrine : MonoBehaviour, IInteractable
     public void Activate()
     {
         if (activated) return;
-        activated = true;
-        
-        if(spawner == null || spawner.enemyTypes.Count == 0)
+
+        if (spawner == null || spawner.enemyTypes.Count == 0)
         {
             Debug.LogWarning("Shrine: enemySpawner don't exist or no enemy in the list");
             return;
         }
 
+        activated = true;
+
         float difficulty = spawner.difficulty;
 
         List<Vector3> usedPositions = new List<Vector3>();
 
-        for(int i = 0; i < EnemyCount; i++)
+        for (int i = 0; i < EnemyCount; i++)
         {
             var type = spawner.enemyTypes[Random.Range(0, spawner.enemyTypes.Count)];
             if (type.prefab == null) continue;
@@ -69,7 +86,7 @@ public class Shrine : MonoBehaviour, IInteractable
         enemy.onDeath -= OnEnemyDied;
         spawnedEnemies.Remove(enemy);
 
-        if(spawnedEnemies.Count == 0)
+        if (spawnedEnemies.Count == 0)
             CompleteChallenge();
     }
 
@@ -78,7 +95,8 @@ public class Shrine : MonoBehaviour, IInteractable
         if (DataManager.Instance != null)
             DataManager.Instance.AddKey();
 
-        enabled = false;
+        onCompleted?.Invoke(this);
+        Destroy(gameObject, destroyDelay);
     }
 
     Vector3 GetSpawnPosition(List<Vector3> used)

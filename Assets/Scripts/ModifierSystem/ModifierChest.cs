@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class ModifierChest : MonoBehaviour, IInteractable
 {
@@ -13,7 +15,17 @@ public class ModifierChest : MonoBehaviour, IInteractable
     [Tooltip("Distance from the center of the chest.")]
     [Min(0.1f)] public float spawnRadius = 1.5f;
 
+    public event Action<ModifierChest> onOpened;
+
     private bool opened;
+
+    private void OnEnable()
+    {
+        opened = false;
+
+        if (brain == null)
+            brain = FindFirstObjectByType<ModifierBrain>();
+    }
 
     public void Interact()
     {
@@ -25,6 +37,14 @@ public class ModifierChest : MonoBehaviour, IInteractable
         if (opened) return;
         opened = true;
 
+        onOpened?.Invoke(this);
+
+        if (brain == null)
+        {
+            Debug.LogWarning("ModifierChest: ModifierBrain not found in the scene.", this);
+            return;
+        }
+
         List<ModifierItem> items = brain.GetRandomSpawnableModifiers(minItems, maxItems);
         if (items.Count == 0) return;
 
@@ -35,6 +55,7 @@ public class ModifierChest : MonoBehaviour, IInteractable
         {
             float angle = (startAngle + step * i) * Mathf.Deg2Rad;
             SpawnModifier(items[i], angle);
+            Destroy(gameObject);
         }
     }
 
@@ -46,7 +67,7 @@ public class ModifierChest : MonoBehaviour, IInteractable
             return;
         }
 
-        Vector3 offset = new Vector3(Mathf.Cos(angleRad), Mathf.Sin(angleRad), 0f);
+        Vector3 offset = new Vector3(Mathf.Cos(angleRad), 0f, Mathf.Sin(angleRad));
         Vector3 position = transform.position + offset * spawnRadius;
 
         GameObject obj = Instantiate(item.prefab, position, Quaternion.identity);
@@ -54,7 +75,7 @@ public class ModifierChest : MonoBehaviour, IInteractable
         if (obj.TryGetComponent(out ModifierPickup pickup))
             pickup.Init(brain, item);
         else
-            Debug.LogError($"Il prefab di '{item.modifierName}' non ha ModifierPickup sulla radice.", obj);
+            Debug.LogError($"The prefab of '{item.modifierName}' has no ModifierPickup on its root.", obj);
     }
 
     private void OnValidate()

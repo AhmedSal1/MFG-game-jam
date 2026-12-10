@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1361398548300300923
 Transform:
   m_ObjectHideFlags: 0
@@ -48,11 +48,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shrine
   spawner: {fileID: 0}
   EnemyCount: 10
-  statMultiplier: 2
+  statMultiplier: 3
   innerRadius: 5
   outerRadius: 10
   minDistanceBetweenEnemies: 2.5
   maxAttemptsForEnemy: 30
+  destroyDelay: 0
 --- !u!65 &4851634998178911640
 BoxCollider:
   m_ObjectHideFlags: 0
