@@ -19,11 +19,20 @@ public class MicDropdown : MonoBehaviour
 
     IEnumerator SwitchMic(int index)
     {
+        dropdown.interactable = false;
+
+        bool wasRecording = voiceProcessor.IsRecording;
+        int sampleRate = voiceProcessor.SampleRate;
+        int frameLength = voiceProcessor.FrameLength;
+
         voiceProcessor.StopRecording();
-        yield return null;
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSecondsRealtime(0.1f);
 
         voiceProcessor.ChangeDevice(index);
-        voiceProcessor.StartRecording(16000, 256, false);
+
+        if (wasRecording)
+            voiceProcessor.StartRecording(sampleRate, frameLength);
+
+        dropdown.interactable = true;
     }
 }

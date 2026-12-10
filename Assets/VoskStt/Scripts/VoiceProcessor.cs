@@ -157,6 +157,8 @@ public class VoiceProcessor : MonoBehaviour
             return;
         }
 
+        MicrophoneIndex = deviceIndex;
+
         if (IsRecording)
         {
             // one time event to restart recording with the new device 

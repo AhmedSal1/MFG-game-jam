@@ -20,6 +20,7 @@ public class CameraController : MonoBehaviour
 
 
     private void Look() {
+        if(Time.timeScale == 0) return;
         float mouseX = InputManger.Mouse.x * sensitivity * Time.fixedDeltaTime * sensMultiplier;
         float mouseY = InputManger.Mouse.y * sensitivity * Time.fixedDeltaTime * sensMultiplier;
 

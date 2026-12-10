@@ -42,7 +42,7 @@ public class MicrophoneVolumeLevel : MonoBehaviour
 
     void Update()
     {
-        _smooth = Mathf.Lerp(_smooth, _rmsRaw, 10f * Time.deltaTime);
+        _smooth = Mathf.Lerp(_smooth, _rmsRaw, 10f * Time.unscaledDeltaTime);
         Level = _smooth;
         PeakVol = _peakRaw;
 
