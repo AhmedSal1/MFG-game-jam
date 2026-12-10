@@ -763,6 +763,7 @@ MonoBehaviour:
   maxHealth: 100
   playerHit: {fileID: 8300000, guid: f447cc9a373b1b94db2759aff1be50bb, type: 3}
   hitShake: {fileID: 11400000, guid: b7f62025563227f4087102cefde4dd96, type: 2}
+  Bar: {fileID: 3229036067328425672}
 --- !u!1 &2557773804931269101
 GameObject:
   m_ObjectHideFlags: 0
@@ -954,6 +955,9 @@ Transform:
   - {fileID: 4597906989284141403}
   - {fileID: 9151313779356707953}
   - {fileID: 8467663114976291572}
+  - {fileID: 2724448035267628613}
+  - {fileID: 662693905484889083}
+  - {fileID: 2754732331937768360}
   m_Father: {fileID: 9188524714969181705}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6523758655443935951
@@ -968,6 +972,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13135232c78e8c4682fabfeac220f6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1 &2865498373117999181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 662693905484889083}
+  - component: {fileID: 766537112665236088}
+  m_Layer: 0
+  m_Name: BlackHole
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &662693905484889083
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2865498373117999181}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 138251852071495091}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &766537112665236088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2865498373117999181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62d2303413412f14d9da5dd1a198a38b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlackHole
+  voiceCommand: {fileID: 5918685443887408215}
+  playerCam: {fileID: 2557773804931269101}
+  groupImage: {fileID: 2507613265172378872}
+  imagePrefab: {fileID: 6576973494729923490, guid: 0278b20576e889147a828ad6272fd4e6, type: 3}
+  attackPos: {fileID: 2808636599866139166}
+  blackHole: {fileID: 4179360083805845712, guid: 74fa593c780a28846b8d9245e4f80075, type: 3}
+  sfx_BlackHole: {fileID: 8300000, guid: a27252623d9127b45b650ff77ab3da0a, type: 3}
+  shakeFire: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
+  attackCoolDown: 1
+  maxProjectileSpeed: 3
+  minProjectileSpeed: 0.4
+  minProjectileScale: 1
+  maxProjectileScale: 6
+  minProjectileDamage: 7
+  maxProjectileDamage: 25
+  minProjectileDuration: 2
+  maxProjectileDuration: 7
 --- !u!1 &3131106265789295698
 GameObject:
   m_ObjectHideFlags: 0
@@ -1118,7 +1183,7 @@ GameObject:
   - component: {fileID: 8110527945556795619}
   - component: {fileID: 3229036067328425672}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1171,11 +1236,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 7224143fadc9d2f4488c2576312dda80, type: 3}
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 4
+  m_FillMethod: 0
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
@@ -1312,8 +1377,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1350,6 +1415,64 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5250601293399128333
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2754732331937768360}
+  - component: {fileID: 6306554852146045781}
+  m_Layer: 0
+  m_Name: ShockWave
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2754732331937768360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5250601293399128333}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 138251852071495091}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6306554852146045781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5250601293399128333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d28ba6ca5932f848a6ad6072a73e842, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShockWave
+  voiceCommand: {fileID: 5918685443887408215}
+  playerCam: {fileID: 2557773804931269101}
+  groupImage: {fileID: 2507613265172378872}
+  imagePrefab: {fileID: 6576973494729923490, guid: 093eaa9a173e762498d4fae0d7499c70, type: 3}
+  sfx_ShockWave: {fileID: 8300000, guid: 84431faa9c0553146a82325e309c0121, type: 3}
+  shockWaveEff: {fileID: 8005918119078555075, guid: 41a61b72f90669d43be1739a2daffaad, type: 3}
+  shakeWave: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
+  attackCoolDown: 2.5
+  maxProjectileKnockBackForce: 20
+  minProjectileKnockBackForce: 4
+  minProjectileScale: 10
+  maxProjectileScale: 25
+  minProjectileDamage: 7
+  maxProjectileDamage: 15
 --- !u!1 &5644637095695155220
 GameObject:
   m_ObjectHideFlags: 0
@@ -1361,6 +1484,7 @@ GameObject:
   - component: {fileID: 1794276607497157347}
   - component: {fileID: 765851325720272729}
   - component: {fileID: 3527189076957351192}
+  - component: {fileID: 6345258830581320554}
   m_Layer: 0
   m_Name: CameraHolder
   m_TagString: Untagged
@@ -1412,6 +1536,19 @@ MonoBehaviour:
   orientation: {fileID: 2601695974553270781}
   cam: {fileID: 5101257612133845720}
   sensMultiplier: 0.05
+--- !u!114 &6345258830581320554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644637095695155220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ccbfd54c000bd74680b6e1fcd89239b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionSystem
+  maxDistance: 10
 --- !u!1 &7420841161659470151
 GameObject:
   m_ObjectHideFlags: 0
@@ -1467,6 +1604,8 @@ MonoBehaviour:
   maxProjectileSpeed: 20
   minProjectileSpeed: 10
   minProjectileScale: 1
+  maxProjectileAmount: 6
+  minProjectileAmount: 1
   maxProjectileScale: 5
   minProjectileDamage: 25
   maxProjectileDamage: 40
@@ -1501,6 +1640,65 @@ Transform:
   m_Children: []
   m_Father: {fileID: 654310630629579477}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8304687405818220961
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2724448035267628613}
+  - component: {fileID: 6194927988634526889}
+  m_Layer: 0
+  m_Name: Freeze
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2724448035267628613
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8304687405818220961}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 138251852071495091}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6194927988634526889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8304687405818220961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92c464afa66b6b647a16ab3760ecb2ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freeze
+  voiceCommand: {fileID: 5918685443887408215}
+  playerCam: {fileID: 2557773804931269101}
+  groupImage: {fileID: 2507613265172378872}
+  imagePrefab: {fileID: 6576973494729923490, guid: 4c7919b9cf4b0fb49ac58322e45fe057, type: 3}
+  attackPoint: {fileID: 2808636599866139166}
+  freezeProjectile: {fileID: 2914380767698293276, guid: 588220c65495cb142b3917216d6587ca, type: 3}
+  sfx_Freeze: {fileID: 8300000, guid: 13319854976b5794f81e4977ec19e07a, type: 3}
+  shakeFire: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
+  attackCoolDown: 3
+  maxProjectileSpeed: 10
+  minProjectileSpeed: 3
+  minProjectileScale: 0.5
+  maxProjectileScale: 3
+  minProjectileDamage: 3
+  maxProjectileDamage: 10
 --- !u!1 &8786368311388176163
 GameObject:
   m_ObjectHideFlags: 0
@@ -1697,7 +1895,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 414772675, guid: 5f062afc79d94bd41a1b0731379e798c, type: 3}
+  m_Sprite: {fileID: 45021879, guid: be202ac5cf56f7d46a842c1b1dc27ac3, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1764,6 +1962,9 @@ MonoBehaviour:
   - star
   - thunder
   - bee
+  - freeze
+  - black hole
+  - shock wave
   - '[unk]'
 --- !u!114 &582115417922358708
 MonoBehaviour:

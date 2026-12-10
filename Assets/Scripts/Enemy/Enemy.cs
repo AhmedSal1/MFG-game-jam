@@ -28,6 +28,10 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
     [SerializeField] protected int coinReward = 5;
     [SerializeField] protected float expReward;
 
+    //knmockcbabck
+    private Vector3 knockbackVelocity;
+    protected bool IsKnockedBack => knockbackVelocity.sqrMagnitude > 0.25f;
+
     public event Action<Enemy> onDeath;
     protected bool isDead;
 
@@ -67,8 +71,11 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
     {
         FindPlayer();
         FindPlayerObj();
-
+        isDead = false;
+        currentHealth = maxHealth;
         freezed = false;
+        knockbackVelocity = Vector3.zero;
+        verticalVelocity = 0f;
     }
 
     protected virtual void ResetStats()
@@ -112,7 +119,10 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
                 return;
         }
 
-        Move();
+        if (IsKnockedBack)
+            ApplyKnockback();
+        else
+            Move();
     }
 
     // Method to handle movement towards the player
@@ -206,6 +216,36 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
         DamagePopUpGenerator.instance.CreatePopUp(transform.position,damage.ToString(),Color.white);
         if (currentHealth <= 0)
             Die();
+    }
+
+    //knockack
+    public virtual void KnockBack(float force,Vector3 dir)
+    {
+        if (isDead) return;
+        
+        dir.y = 0f;
+        knockbackVelocity = dir.normalized * force;
+    }
+    private void ApplyKnockback()
+    {
+        if (UseGravity)
+        {
+            if (controller.isGrounded && verticalVelocity < 0f)
+                verticalVelocity = -2f;
+            verticalVelocity += gravityScale * Time.deltaTime;
+        }
+        else
+        {
+            verticalVelocity = 0f;
+        }
+
+        controller.Move((knockbackVelocity + Vector3.up * verticalVelocity) * Time.deltaTime);
+        knockbackVelocity = Vector3.Lerp(knockbackVelocity, Vector3.zero, 6 * Time.deltaTime);
+
+        if (agent.isOnNavMesh)
+        {
+            agent.nextPosition = transform.position;
+        }
     }
 
     // Method to handle enemy death

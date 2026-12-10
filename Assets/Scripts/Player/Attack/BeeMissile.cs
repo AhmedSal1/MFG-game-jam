@@ -45,37 +45,42 @@ public class BeeMissile : SpellAbstract
 
         return attackCoolDown;
     }
-    IEnumerator SpawnBee(int amount, float ballScale,float ballSpeed,float damage)
+    IEnumerator SpawnBee(int amount, float ballScale, float ballSpeed, float damage)
     {
+        List<GameObject> enemies = GetEnemies(ballScale * 14);
+        List<GameObject> pickedShit = new List<GameObject>(enemies);
+
         for(int i = 0; i < amount; i++)
         {
-            BeeProjectile ball = ObjectPoolingManger.SpawnObject(beeProjectile, attackPos.position,Quaternion.LookRotation(playerCam.transform.forward));
+            BeeProjectile ball = ObjectPoolingManger.SpawnObject(beeProjectile, attackPos.position, Quaternion.LookRotation(playerCam.transform.forward));
 
-            ball.lunch(randomEnemyTarget(ballScale * 14), ballSpeed, damage, ballScale);
+            if(pickedShit.Count == 0) pickedShit.AddRange(enemies);
+
+            GameObject target = null;
+            if(pickedShit.Count > 0)
+            {
+                int rand = Random.Range(0, pickedShit.Count);
+                target = pickedShit[rand];
+                pickedShit.RemoveAt(rand);
+            }
+
+            ball.lunch(target, ballSpeed, damage, ballScale);
 
             yield return new WaitForSeconds(0.1f);
         }
     }
-    GameObject randomEnemyTarget(float range)
-    {
-        Collider[] hits = Physics.OverlapSphere(attackPos.position, range);
-        List<Enemy> validEnemies = new List<Enemy>();
 
-        foreach (var hit in hits)
+    List<GameObject> GetEnemies(float range)
+    {
+        List<GameObject> enemies = new List<GameObject>();
+
+        foreach(var hit in Physics.OverlapSphere(attackPos.position, range))
         {
             var enemy = hit.GetComponentInParent<Enemy>();
-            if (enemy != null && !validEnemies.Contains(enemy))
-            {
-                validEnemies.Add(enemy);
-            }
+            if(enemy != null && !enemies.Contains(enemy.gameObject))
+                enemies.Add(enemy.gameObject);
         }
 
-        if (validEnemies.Count == 0)
-        {
-            return null;
-        }
-
-        int randomIndex = Random.Range(0, validEnemies.Count);
-        return validEnemies[randomIndex].gameObject;
+        return enemies;
     }
 }

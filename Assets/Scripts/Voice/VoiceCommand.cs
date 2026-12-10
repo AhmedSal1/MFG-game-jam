@@ -11,6 +11,8 @@ public class VoiceCommand : MonoBehaviour
     public event Action<float> bee;
     public event Action<float> freeze;
     public event Action<float> blackHole;
+    public event Action<float> shockWave;
+    public event Action<float> tornado;
 
     private string _prevPartial = "";
     private float _maxLevel;
@@ -50,6 +52,10 @@ public class VoiceCommand : MonoBehaviour
                 Freeze();
             else if (p.Contains("black hole") && !_prevPartial.Contains("black hole"))
                 BlackHole();
+            else if (p.Contains("shock wave") && !_prevPartial.Contains("shock wave"))
+                ShockWave();            
+            else if (p.Contains("tornado") && !_prevPartial.Contains("tornado"))
+                Tornado();
 
             _prevPartial = p;
             return;
@@ -65,12 +71,26 @@ public class VoiceCommand : MonoBehaviour
         float power = Mathf.InverseLerp(0.02f, 1f, loudness);
         fireBall?.Invoke(power);
         _maxLevel = 0f; 
+    }    
+    private void Tornado()
+    {
+        float loudness = micLevel.Level;
+        float power = Mathf.InverseLerp(0.02f, 1f, loudness);
+        tornado?.Invoke(power);
+        _maxLevel = 0f; 
     }
     private void Thunder()
     {
         float loudness = micLevel.Level;
         float power = Mathf.InverseLerp(0.02f, 1f, loudness);
         thunder?.Invoke(power);
+        _maxLevel = 0f; 
+    }
+    private void ShockWave()
+    {
+        float loudness = micLevel.Level;
+        float power = Mathf.InverseLerp(0.02f, 1f, loudness);
+        shockWave?.Invoke(power);
         _maxLevel = 0f; 
     }
     private void BlackHole()
