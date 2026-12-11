@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 //this was made by my beloved long gone dani
 public class PlayerMovement : MonoBehaviour {
@@ -5,6 +6,7 @@ public class PlayerMovement : MonoBehaviour {
     //Assingables
     public Transform playerCam;
     public Transform orientation;
+    public CameraController camCont;
     
     //Other
     private Rigidbody rb;
@@ -32,7 +34,7 @@ public class PlayerMovement : MonoBehaviour {
     
     //Input
     float x, y;
-    bool jumping;
+    bool jumping, dashing;
     public bool crouching;
     //Crouch & Slide
     private Vector3 crouchScale = new Vector3(1, 0.3f, 1);
@@ -42,6 +44,7 @@ public class PlayerMovement : MonoBehaviour {
     //Sliding
     private Vector3 normalVector = Vector3.up;
     private Vector3 wallNormalVector;
+    private Vector3 dashDir;
 
     void Awake() {
         rb = GetComponent<Rigidbody>();
@@ -180,7 +183,7 @@ public class PlayerMovement : MonoBehaviour {
    
 
     private void CounterMovement(float x, float y, Vector2 mag) {
-        if (!grounded || jumping ) return;
+        if (!grounded || jumping || dashing) return;
 
         //Slow down sliding
         if (crouching) {
@@ -202,6 +205,50 @@ public class PlayerMovement : MonoBehaviour {
             Vector3 n = rb.linearVelocity.normalized * maxSpeed;
             rb.linearVelocity = new Vector3(n.x, fallspeed, n.z);
         }
+    }
+    public void dash(float force, float duration)
+    {
+        if (dashing) return;
+        StartCoroutine(DashIEnumrator(force, duration));
+    }
+
+    IEnumerator DashIEnumrator(float force, float duration)
+    {
+        dashing = true;
+
+        Vector2 input = InputManger.Movement;
+        dashDir = orientation.forward * input.y + orientation.right * input.x;
+        if (dashDir.sqrMagnitude < 0.01f) dashDir = orientation.forward;
+        dashDir.y = 0f;
+        dashDir.Normalize();
+
+        camCont.DoFov(10);
+
+        GetComponent<CustomGravity>().enabled = false;
+
+        float exitSpeed = maxSpeed;
+
+        for (float t = 0f; t < duration - 0.001f; t += Time.fixedDeltaTime)
+        {
+            rb.linearVelocity = dashDir * force;
+            yield return new WaitForFixedUpdate();
+
+            if (InputManger.JumpIsHeld && readyToJump && CoyoteTimeCounter > 0)
+            {
+                exitSpeed = maxSpeed * 1.8f;
+                rb.linearVelocity = dashDir * exitSpeed;
+                Jump();
+                break;
+            }
+        }
+
+        //if (exitSpeed == maxSpeed) rb.linearVelocity = dashDir * exitSpeed;
+        rb.linearVelocity *= .5f;
+
+
+        GetComponent<CustomGravity>().enabled = true;
+        dashing = false;
+        camCont.DoFov(-10);
     }
 
     /// <summary>

@@ -6,6 +6,11 @@ public class WeaponSwitch : MonoBehaviour
 
     void Start()
     {
+        foreach (Transform child in transform)
+        {
+            child.gameObject.SetActive(true);
+            child.gameObject.SetActive(false);
+        }
         SelectWeapon();
     }
 
@@ -13,14 +18,14 @@ public class WeaponSwitch : MonoBehaviour
     {
         int previousSelectedWeapon = selectedWeapon;
 
-        if (InputManger.Scroll > 0f)
+        if (InputManger.Scroll < 0f)
         {
             if (selectedWeapon >= transform.childCount - 1)
                 selectedWeapon = 0;
             else
                 selectedWeapon++;
         }
-        if (InputManger.Scroll < 0f)
+        if (InputManger.Scroll > 0f)
         {
             if (selectedWeapon <= 0)
                 selectedWeapon = transform.childCount - 1;

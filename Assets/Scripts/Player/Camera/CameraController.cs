@@ -40,7 +40,7 @@ public class CameraController : MonoBehaviour
     }
     public void DoFov(float fov)
     {
-        cam.DOFieldOfView(fov,0.25f);
+        cam.DOFieldOfView(cam.fieldOfView + fov,0.05f);
     }
     public void LookToDirection(Vector3 worldDir)
     {

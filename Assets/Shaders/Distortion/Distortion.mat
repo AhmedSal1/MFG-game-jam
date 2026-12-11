@@ -56,8 +56,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _DistortionStrength: 0.1
+    - _IntersectDepth: 2
     - _QueueControl: 0
     - _QueueOffset: -2
-    m_Colors: []
+    m_Colors:
+    - _Color: {r: 0, g: 2.9960785, b: 1.5243206, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

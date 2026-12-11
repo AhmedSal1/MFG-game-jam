@@ -4847,7 +4847,6 @@ GameObject:
   - component: {fileID: 4673192514266836438}
   - component: {fileID: 3156046145042421823}
   - component: {fileID: 5561520021617632656}
-  - component: {fileID: 7003204335068153858}
   - component: {fileID: 8589443170320429319}
   - component: {fileID: 1945861329621019499}
   - component: {fileID: 4560131138302413691}
@@ -9680,23 +9679,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!114 &7003204335068153858
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9181412169044017699}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd2d5554369530e49b4cc5c83827f019, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  rb: {fileID: 0}
-  attackCoolDown: 0.6
-  bounceForce: 5
-  bounceUpwardForce: 3
-  speedUp: 8.6769
 --- !u!135 &8589443170320429319
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -9732,9 +9714,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TornadoProjectile
   rb: {fileID: 4560131138302413691}
   attackCoolDown: 0.6
-  bounceForce: 10
-  bounceUpwardForce: 5
-  speedUp: 2
+  bounceForce: 5
+  bounceUpwardForce: 3
+  speedUp: 11
+  bounceRange: 8
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!54 &4560131138302413691
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -9,9 +9,13 @@ public class TornadoProjectile : MonoBehaviour
     [SerializeField] private float bounceForce = 10f;
     [SerializeField] private float bounceUpwardForce = 5f;
     [SerializeField] float speedUp = 5;
-    bool canAttack;
+    [SerializeField] float bounceRange = 8f;
+    [SerializeField] LayerMask enemyLayer;
     float damage;
     float knockBack;
+    Enemy lastEnemy;
+    float lastHitTime;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -24,7 +28,7 @@ public class TornadoProjectile : MonoBehaviour
         transform.localScale = new Vector3(size,size,size);
         this.damage = damage;
         this.knockBack = knockBack;
-        canAttack = true;
+        lastEnemy = null;
     }
     void FixedUpdate()
     {
@@ -33,24 +37,53 @@ public class TornadoProjectile : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        if(other.TryGetComponent<Enemy>(out Enemy enemy) && canAttack)
-        {
-            canAttack = false;
-            enemy.TakeDamage((int)damage);
-            Vector3 dir = enemy.gameObject.transform.position - transform.position;
-            dir.y = 0.75f;
-            enemy.KnockBack(knockBack,dir);
-            Invoke(nameof(resetAttack),attackCoolDown);
+        if(!other.TryGetComponent<Enemy>(out Enemy enemy)) return;
+        //dont go after the same enemy
+        if(enemy == lastEnemy && Time.time - lastHitTime < attackCoolDown) return;
 
-            //if it bumbed it bounces
-            Vector3 bounceDir = (transform.position - enemy.transform.position).normalized;
-            bounceDir.y = 0f;
-            rb.linearVelocity = (bounceDir * bounceForce) + (Vector3.up * bounceUpwardForce);
-        }
+        lastEnemy = enemy;
+        lastHitTime = Time.time;
+
+        enemy.TakeDamage((int)damage);
+        Vector3 dir = enemy.transform.position - transform.position;
+        dir.y = 0.75f;
+        enemy.KnockBack(knockBack,dir);
+
+        bounce(enemy);
     }
-    void resetAttack()
+    void bounce(Enemy hit)
     {
-        canAttack = true;
+        Collider target = null;
+        float closest = Mathf.Infinity;
+
+        foreach(Collider col in Physics.OverlapSphere(transform.position,bounceRange,enemyLayer))
+        {
+            if(!col.TryGetComponent<Enemy>(out Enemy e) || e == hit) continue;
+
+            float dist = Vector3.Distance(transform.position,col.transform.position);
+            if(dist < closest)
+            {
+                closest = dist;
+                target = col;
+            }
+        }
+
+        //if no enemys
+        if(target == null)
+        {
+            Vector3 away = transform.position - hit.transform.position;
+            away.y = 0f;
+            rb.linearVelocity = away.normalized * bounceForce + Vector3.up * bounceUpwardForce;
+            return;
+        }
+
+        Vector3 toTarget = target.bounds.center - transform.position;
+        float time = Mathf.Max(new Vector2(toTarget.x,toTarget.z).magnitude / bounceForce, 0.1f);
+        float up = speedUp + (rb.useGravity ? Physics.gravity.y : 0f);
+
+        Vector3 vel = toTarget / time;
+        vel.y -= 0.5f * up * time;
+        rb.linearVelocity = vel;
     }
     IEnumerator die(float duration)
     {

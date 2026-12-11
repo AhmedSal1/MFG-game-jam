@@ -10,8 +10,8 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
     [SerializeField] protected float rotationSpeed;
     [SerializeField] protected int maxHealth;
     [SerializeField] protected ParticleSystem deathParticle;
-    public EnemyModifierAdd modAdd;
-    public EnemyModfiers mods;
+    [HideInInspector] public EnemyModifierAdd modAdd;
+    [HideInInspector] public EnemyModfiers mods;
 
     [Header("Difficulty Scaling")]
     [SerializeField] protected float healthGrowth = 10f;

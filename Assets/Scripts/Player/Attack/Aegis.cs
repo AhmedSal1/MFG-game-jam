@@ -15,8 +15,11 @@ public class Aegis : SpellAbstract
     [SerializeField] private float maxProjectileDuration = 7f;    
     [SerializeField] private float minProjectileKnockBack = 2f;
     [SerializeField] private float maxProjectileKnockBack  = 7f;    
+    [SerializeField] private float minDashForce = 2f;
+    [SerializeField] private float maxDashForce  = 7f;    
     [SerializeField] private float minReduction = 0.3f;
     [SerializeField] private float maxReduction  = 1.3f;
+    [SerializeField] private float dashDuration = 0.5f;
 
     protected override void Subscribe()  
     {
@@ -31,13 +34,12 @@ public class Aegis : SpellAbstract
     {
         // TornadoProjectile tor = ObjectPoolingManger.SpawnObject(tornado, attackPos.position,Quaternion.LookRotation(playerCam.transform.forward));
 
-        // float ballScale = Mathf.Lerp(minProjectileScale, maxProjectileScale, power);
-        // float ballSpeed = Mathf.Lerp(maxProjectileSpeed, minProjectileSpeed, power);
         // float damage = Mathf.Lerp(minProjectileDamage, maxProjectileDamage, power);
         float duration = Mathf.Lerp(minProjectileDuration, maxProjectileDuration, power);
         float reduction = Mathf.Lerp(minReduction, maxReduction, power);
+        float force = Mathf.Lerp(minDashForce, maxDashForce, power);
         // float knockBack = Mathf.Lerp(minProjectileKnockBack, maxProjectileKnockBack, power);
-
+        playerHealth.gameObject.GetComponent<PlayerMovement>().dash(force,dashDuration);
         // tor.lunch(duration,ballSpeed,ballScale,damage,knockBack);
         playerHealth.damageReduction(reduction,duration);
         ParticalManger.instance.PlayPartical(aiges,attackPos,duration,1);

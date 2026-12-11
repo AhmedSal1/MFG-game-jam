@@ -101,11 +101,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WalikingEnemyShooter
   moveSpeed: 5
   rotationSpeed: 10
-  maxHealth: 1
+  maxHealth: 15
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   modAdd: {fileID: 0}
   mods: {fileID: 0}
-  healthGrowth: 10
+  healthGrowth: 5
   damageGrowth: 5
   gravityScale: -20
   stoppingDistance: 1.5

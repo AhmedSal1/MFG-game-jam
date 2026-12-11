@@ -9693,7 +9693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rb: {fileID: 2239348363348053874}
-  attackCoolDown: 0.1
+  attackCoolDown: 0.35
 --- !u!135 &7729520313144678599
 SphereCollider:
   m_ObjectHideFlags: 0

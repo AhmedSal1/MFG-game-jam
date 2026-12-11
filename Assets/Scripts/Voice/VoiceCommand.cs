@@ -32,6 +32,7 @@ public class VoiceCommand : MonoBehaviour
 
     private void OnResult(string json)
     {
+        if(Time.timeScale == 0) return;
         Debug.Log(json);
 
         var node = JSON.Parse(json);

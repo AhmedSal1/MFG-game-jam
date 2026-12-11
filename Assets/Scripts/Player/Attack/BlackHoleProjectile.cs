@@ -25,6 +25,8 @@ public class BlackHoleProjectile : MonoBehaviour
         {
             canAttack = false;
             enemy.TakeDamage((int)damage);
+            Vector3 dir = transform.position - enemy.transform.position;
+            enemy.KnockBack(damage,dir);
             Invoke(nameof(resetAttack),attackCoolDown);
 
             //if it bumbed it slowes down
