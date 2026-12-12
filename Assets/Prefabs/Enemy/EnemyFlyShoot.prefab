@@ -101,7 +101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlyingEnemyShoot
   moveSpeed: 5
   rotationSpeed: 10
-  maxHealth: 8
+  maxHealth: 1
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   modAdd: {fileID: 0}
   mods: {fileID: 0}
@@ -132,6 +132,7 @@ MonoBehaviour:
   tiltSmoothing: 6
   bobAmplitude: 0.25
   bobFrequency: 2
+  shootSfx: {fileID: 8300000, guid: a4531546bc2a5624ca4a24d22d0110db, type: 3}
 --- !u!114 &4292099570033389666
 MonoBehaviour:
   m_ObjectHideFlags: 0

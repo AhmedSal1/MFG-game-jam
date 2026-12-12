@@ -223,7 +223,7 @@ MonoBehaviour:
     weight: 3
     minDifficulty: 1
   difficulty: 1
-  spawnRadius: 80
+  spawnRadius: 35
   baseSpawnInterval: 2
   baseEnemiesPerSpawn: 1
   baseMaxAlive: 2

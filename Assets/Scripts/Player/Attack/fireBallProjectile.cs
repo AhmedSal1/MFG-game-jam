@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class fireBallProjectile : MonoBehaviour
@@ -5,7 +6,10 @@ public class fireBallProjectile : MonoBehaviour
     [SerializeField] Rigidbody rb;
     [SerializeField] FireGround fr;
     float damage;
-
+    void OnEnable()
+    {
+        StartCoroutine(DestroyWait());
+    }
     public void lunch(float speed, float scale, float damage)
     {
         transform.localScale = new Vector3(scale,scale,scale);
@@ -45,5 +49,10 @@ public class fireBallProjectile : MonoBehaviour
         FireGround fire = ObjectPoolingManger.SpawnObject(fr,pointOfHit,Quaternion.identity);
         fire.lunch(damage);
         fire.transform.localScale = transform.localScale;
+    }
+    IEnumerator DestroyWait()
+    {
+        yield return new WaitForSeconds(30);
+        ObjectPoolingManger.ReturnObjectToPool(gameObject);
     }
 }

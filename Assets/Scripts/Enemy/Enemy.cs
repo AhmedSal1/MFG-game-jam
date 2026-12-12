@@ -260,10 +260,10 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
         {
             DataManager.Instance.AddCoin(coinReward);
             DataManager.Instance.addExp(expReward);
+            ObjectPoolingManger.SpawnObject(xpOrb,transform.position,Quaternion.identity);
         }
 
         onDeath?.Invoke(this);
-        ObjectPoolingManger.SpawnObject(xpOrb,transform.position,Quaternion.identity);
 
         if (ObjectPoolingManger.IsPooled(gameObject))
             ObjectPoolingManger.ReturnObjectToPool(gameObject);

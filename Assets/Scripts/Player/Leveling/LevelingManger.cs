@@ -20,7 +20,7 @@ public class LevelingManger : MonoBehaviour
 
     [SerializeField] int choicesPerLevel = 4;
 
-    int toGetToLevel => currLevel * 100;
+    int toGetToLevel => currLevel * 70;
 
     public static LevelingManger instance;
     void Awake()

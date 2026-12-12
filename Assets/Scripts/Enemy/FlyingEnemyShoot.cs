@@ -27,6 +27,7 @@ public class FlyingEnemyShoot : Enemy
     [SerializeField] private float tiltSmoothing = 6f;
     [SerializeField] private float bobAmplitude = 0.25f;
     [SerializeField] private float bobFrequency = 2f;
+    [SerializeField] private AudioClip shootSfx;
 
     private Vector3 smoothedVelocity;
 
@@ -134,6 +135,8 @@ public class FlyingEnemyShoot : Enemy
         GameObject bullet = ObjectPoolingManger.SpawnObject(projectile, shootingPoint.position, Quaternion.LookRotation(direction));
 
         EnemyProjectile projectileComponent = bullet.GetComponent<EnemyProjectile>();
+        
+        SoundFXManger.Instance.PlaySoundFXClip(shootSfx,transform.position,1,true);
 
         if (projectileComponent != null)
         {
