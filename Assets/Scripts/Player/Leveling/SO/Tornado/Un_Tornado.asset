@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeType: 1
   Name: Tornado
+  Description: Doesnt want to be here
   Icon: {fileID: 1147685332, guid: be202ac5cf56f7d46a842c1b1dc27ac3, type: 3}
   spell: {fileID: 5335471125327917843, guid: ba7c9ad2c3d3cd34fbbe4095beb8fa9f, type: 3}
   powerMultiplier: 1

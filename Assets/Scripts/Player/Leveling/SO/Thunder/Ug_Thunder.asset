@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeType: 0
   Name: Thunder
+  Description: Thor but from temu
   Icon: {fileID: 1512080487, guid: 5f062afc79d94bd41a1b0731379e798c, type: 3}
   spell: {fileID: 4177982052616706667, guid: f322c519815a25b40b058d56ae5b888a, type: 3}
   powerMultiplier: 1.1

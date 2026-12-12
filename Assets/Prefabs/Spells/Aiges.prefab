@@ -46,11 +46,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Aegis
   voiceCommand: {fileID: 0}
   playerCam: {fileID: 0}
+  attackPos: {fileID: 0}
   groupImage: {fileID: 0}
   imagePrefab: {fileID: 6576973494729923490, guid: bfc5f5c41846adc40a6137282f3c8b2e, type: 3}
   spellName: Aiges
   spellText: {fileID: 0}
-  attackPos: {fileID: 0}
+  minCooldownMultiplier: 0.2
   sfx_Aegis: {fileID: 8300000, guid: 3341eda25a60f7a438824af76fea5756, type: 3}
   aiges: {fileID: 1622793204649805584, guid: a68c71d9d89a0f1428c777e8dbd9ff90, type: 3}
   playerHealth: {fileID: 0}
@@ -59,8 +60,8 @@ MonoBehaviour:
   maxProjectileDuration: 7
   minProjectileKnockBack: 2
   maxProjectileKnockBack: 7
-  minDashForce: 2
-  maxDashForce: 7
+  minDashForce: 150
+  maxDashForce: 250
   minReduction: 0.3
   maxReduction: 2
   dashDuration: 0.5

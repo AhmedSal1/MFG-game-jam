@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeType: 0
   Name: Bee
+  Description: What if the bee was a missile?
   Icon: {fileID: 924603991, guid: 70d6fae73039ce54484ab4d1b4f789d4, type: 3}
   spell: {fileID: 9194255798891838587, guid: 8dee48c5e7d46ad47ae59a6c191c94cc, type: 3}
   powerMultiplier: 1.1

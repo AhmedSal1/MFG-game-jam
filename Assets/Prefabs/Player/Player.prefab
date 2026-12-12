@@ -507,7 +507,7 @@ RectTransform:
   m_GameObject: {fileID: 797930794378961331}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.05, y: 0.05, z: 0.05}
+  m_LocalScale: {x: 0.067, y: 0.067, z: 0.067}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6183855665166262824}
@@ -545,7 +545,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -105561490, guid: e77fde15a9f76f14a85bbfc90171065b, type: 3}
+  m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4927,7 +4927,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponManger
   weaponObjectContainer: {fileID: 138251852071495091}
-  startingWeapon: {fileID: 5335471125327917843, guid: ba7c9ad2c3d3cd34fbbe4095beb8fa9f, type: 3}
+  startingWeapon: {fileID: 5854487945568135401, guid: 37d14ff3c6669e04a803293cd756a675, type: 3}
   maxWeapons: 5
 --- !u!1 &9091458785938232121
 GameObject:

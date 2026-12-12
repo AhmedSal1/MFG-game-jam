@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeType: 0
   Name: BlackHole
+  Description: I mean yeah what did you expect just sucks and hits enemies
   Icon: {fileID: 1653083749, guid: 5f062afc79d94bd41a1b0731379e798c, type: 3}
   spell: {fileID: 1685559191542942653, guid: f93c7d134a55e7741880fdaf3eca1175, type: 3}
   powerMultiplier: 1.1

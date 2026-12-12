@@ -19,6 +19,10 @@ public class Aegis : SpellAbstract
     [SerializeField] private float maxReduction  = 1.3f;
     [SerializeField] private float dashDuration = 0.5f;
 
+    void Start()
+    {
+        playerHealth = LevelingManger.instance.gameObject.GetComponent<PlayerHealth>();
+    }
     protected override void Subscribe()  
     {
         voiceCommand.Aegis += Fire;
@@ -31,7 +35,7 @@ public class Aegis : SpellAbstract
     protected override float Cast(float power)
     {
         // TornadoProjectile tor = ObjectPoolingManger.SpawnObject(tornado, attackPos.position,Quaternion.LookRotation(playerCam.transform.forward));
-
+        Debug.Log(power);
         // float damage = Mathf.Lerp(minProjectileDamage, maxProjectileDamage, power);
         float duration = Mathf.Lerp(minProjectileDuration, maxProjectileDuration, power);
         float reduction = Mathf.Lerp(minReduction, maxReduction, power);

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeType: 0
   Name: FireBall
+  Description: fires fire
   Icon: {fileID: 2011005201, guid: 70d6fae73039ce54484ab4d1b4f789d4, type: 3}
   spell: {fileID: 5854487945568135401, guid: 37d14ff3c6669e04a803293cd756a675, type: 3}
   powerMultiplier: 10

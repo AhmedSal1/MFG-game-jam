@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeType: 0
   Name: ShockWave
+  Description: A great tool for the introvert
   Icon: {fileID: 1633472787, guid: be202ac5cf56f7d46a842c1b1dc27ac3, type: 3}
   spell: {fileID: 8363636582561506588, guid: 5db84f41d3c5e324b950c9d0fe9def50, type: 3}
   powerMultiplier: 1.1

@@ -5,6 +5,7 @@ public class UpgradeData : ScriptableObject
 {
     public UpgradeType upgradeType;
     public string Name;
+    public string Description;
     public Sprite Icon;
     public SpellAbstract spell;
 

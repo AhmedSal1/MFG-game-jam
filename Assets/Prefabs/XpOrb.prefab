@@ -4852,8 +4852,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f540b6776262745b7c10c675625aa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LvlPickUp
-  randMinEXP: 15
-  randMaxEXP: 30
+  randMinEXP: 45
+  randMaxEXP: 65
   ignore:
     serializedVersion: 2
     m_Bits: 3904

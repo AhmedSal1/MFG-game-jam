@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   upgradeType: 1
   Name: Freeze
+  Description: 'Colds thier head '
   Icon: {fileID: 330530507, guid: be202ac5cf56f7d46a842c1b1dc27ac3, type: 3}
   spell: {fileID: 2668187024174264597, guid: 5fbcff7ded9398944ab8e8b92c0bf81e, type: 3}
   powerMultiplier: 1

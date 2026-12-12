@@ -56,7 +56,7 @@ public abstract class SpellAbstract : MonoBehaviour
 
     public virtual void ApplyUpgrade(UpgradeData data)
     {
-        powerMultiplier += data.powerMultiplier - 1f;
+        powerMultiplier *= data.powerMultiplier;
         cooldownMultiplier = Mathf.Max(minCooldownMultiplier, cooldownMultiplier * data.cooldownMultiplier);
     }
 
