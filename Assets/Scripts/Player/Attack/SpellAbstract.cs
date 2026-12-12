@@ -8,10 +8,15 @@ public abstract class SpellAbstract : MonoBehaviour
     [Header("Assignables")]
     [SerializeField] protected VoiceCommand voiceCommand;
     [SerializeField] protected GameObject playerCam;
+    [SerializeField] protected Transform attackPos;
     [SerializeField] private Transform groupImage;
     [SerializeField] private Image imagePrefab;
     [SerializeField] private string spellName;
     [SerializeField] private TextMeshProUGUI spellText;
+
+    [SerializeField] float minCooldownMultiplier = 0.2f;
+    float powerMultiplier = 1f;
+    float cooldownMultiplier = 1f;
 
     bool canAttack;
     Image image;
@@ -22,6 +27,11 @@ public abstract class SpellAbstract : MonoBehaviour
 
     protected virtual void Awake()
     {
+        spellText = GetComponentInParent<WeaponSwitch>().weaponText;
+        groupImage = GetComponentInParent<WeaponSwitch>().weaponIconHolder.transform;
+        attackPos = GetComponentInParent<WeaponSwitch>().attackPos;
+        voiceCommand = GetComponentInParent<WeaponSwitch>().voiceCommand;
+        playerCam = GetComponentInParent<WeaponSwitch>().cam.gameObject;
         image = Instantiate(imagePrefab, groupImage);
         canAttack = true;
     }
@@ -42,11 +52,19 @@ public abstract class SpellAbstract : MonoBehaviour
         Unsubscribe();
     }
 
+
+
+    public virtual void ApplyUpgrade(UpgradeData data)
+    {
+        powerMultiplier += data.powerMultiplier - 1f;
+        cooldownMultiplier = Mathf.Max(minCooldownMultiplier, cooldownMultiplier * data.cooldownMultiplier);
+    }
+
     protected void Fire(float power)
     {
         if (!canAttack) return;
 
-        float cooldown = Cast(power);
+        float cooldown = Cast(power * powerMultiplier) * cooldownMultiplier;
 
         canAttack = false;
         image.fillAmount = 0;

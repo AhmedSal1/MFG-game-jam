@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class Aegis : SpellAbstract
 {
-    [SerializeField] private Transform attackPos;
-
     //feel
     [SerializeField] private AudioClip sfx_Aegis;
     [SerializeField] private ParticleSystem aiges;

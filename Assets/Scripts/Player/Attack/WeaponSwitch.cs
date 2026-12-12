@@ -1,7 +1,13 @@
+using TMPro;
 using UnityEngine;
 
 public class WeaponSwitch : MonoBehaviour
 {
+    public TextMeshProUGUI weaponText;
+    public GameObject weaponIconHolder;
+    public Transform attackPos;
+    public Transform cam;
+    public VoiceCommand voiceCommand;
     int selectedWeapon;
 
     void Start()

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2434584899305257943
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6124298016352295735}
+  - component: {fileID: 4211680895447532995}
+  m_Layer: 0
+  m_Name: Aiges
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &6124298016352295735
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2434584899305257943}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4211680895447532995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2434584899305257943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1cdac02e64304d40a38d237e70f0e0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Aegis
+  voiceCommand: {fileID: 0}
+  playerCam: {fileID: 0}
+  groupImage: {fileID: 0}
+  imagePrefab: {fileID: 6576973494729923490, guid: bfc5f5c41846adc40a6137282f3c8b2e, type: 3}
+  spellName: Aiges
+  spellText: {fileID: 0}
+  attackPos: {fileID: 0}
+  sfx_Aegis: {fileID: 8300000, guid: 3341eda25a60f7a438824af76fea5756, type: 3}
+  aiges: {fileID: 1622793204649805584, guid: a68c71d9d89a0f1428c777e8dbd9ff90, type: 3}
+  playerHealth: {fileID: 0}
+  attackCoolDown: 5
+  minProjectileDuration: 2
+  maxProjectileDuration: 7
+  minProjectileKnockBack: 2
+  maxProjectileKnockBack: 7
+  minDashForce: 2
+  maxDashForce: 7
+  minReduction: 0.3
+  maxReduction: 2
+  dashDuration: 0.5

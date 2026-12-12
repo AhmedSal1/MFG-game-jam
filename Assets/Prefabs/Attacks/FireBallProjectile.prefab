@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7555758801631921935}
   - component: {fileID: -1520345679947492094}
   - component: {fileID: 6717073966195241187}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: FireBallProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148,6 +148,14 @@ PrefabInstance:
     - target: {fileID: 3569059534976629718, guid: 5f4a09d609da1a9499cf130c4b207834, type: 3}
       propertyPath: m_Name
       value: FireBallParticle
+      objectReference: {fileID: 0}
+    - target: {fileID: 3569059534976629718, guid: 5f4a09d609da1a9499cf130c4b207834, type: 3}
+      propertyPath: m_Layer
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 3810478285698979214, guid: 5f4a09d609da1a9499cf130c4b207834, type: 3}
+      propertyPath: m_Layer
+      value: 11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

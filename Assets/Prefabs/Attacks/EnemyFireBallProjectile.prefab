@@ -161,6 +161,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: FireBallParticle
       objectReference: {fileID: 0}
+    - target: {fileID: 3569059534976629718, guid: 5f4a09d609da1a9499cf130c4b207834, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3810478285698979214, guid: 5f4a09d609da1a9499cf130c4b207834, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8173577348342778828, guid: 5f4a09d609da1a9499cf130c4b207834, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
       value: 0.59607846

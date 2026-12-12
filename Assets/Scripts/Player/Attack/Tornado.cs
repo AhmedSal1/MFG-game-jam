@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class Tornado : SpellAbstract
 {
-    [SerializeField] private Transform attackPos;
     [SerializeField] private TornadoProjectile tornado;
 
     //feel

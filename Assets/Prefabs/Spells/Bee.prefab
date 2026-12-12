@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5923830542624302417
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4704745914229759714}
+  - component: {fileID: 9194255798891838587}
+  m_Layer: 0
+  m_Name: Bee
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &4704745914229759714
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5923830542624302417}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9194255798891838587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5923830542624302417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8686e2cfcc08743abbf4b6178d90fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeeMissile
+  voiceCommand: {fileID: 0}
+  playerCam: {fileID: 0}
+  groupImage: {fileID: 0}
+  imagePrefab: {fileID: 6576973494729923490, guid: 62a148260383abd4eadff2e145a3b7a0, type: 3}
+  spellName: Bee
+  spellText: {fileID: 0}
+  attackPos: {fileID: 0}
+  beeProjectile: {fileID: 4055685004648636411, guid: 98e6a0fbd0133f9458dd26eb47ee0843, type: 3}
+  sfx_BeeLunch: {fileID: 8300000, guid: 96dcda9157beec242a149039484b2caf, type: 3}
+  attackCoolDown: 6
+  maxProjectileSpeed: 20
+  minProjectileSpeed: 10
+  minProjectileScale: 1
+  maxProjectileAmount: 6
+  minProjectileAmount: 1
+  maxProjectileScale: 5
+  minProjectileDamage: 25
+  maxProjectileDamage: 40

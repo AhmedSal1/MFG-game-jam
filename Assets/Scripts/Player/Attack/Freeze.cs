@@ -4,7 +4,6 @@ using UnityEngine;
 public class Freeze : SpellAbstract
 {
     [Header("Assignables")]
-    [SerializeField] private Transform attackPoint;
     [SerializeField] private FreezeProjectile freezeProjectile;
     [SerializeField] private AudioClip sfx_Freeze;
     [SerializeField] private ShakeData shakeFire;
@@ -29,7 +28,7 @@ public class Freeze : SpellAbstract
 
     protected override float Cast(float power)
     {
-        FreezeProjectile ball = ObjectPoolingManger.SpawnObject(freezeProjectile, attackPoint.position,Quaternion.LookRotation(playerCam.transform.forward));
+        FreezeProjectile ball = ObjectPoolingManger.SpawnObject(freezeProjectile, attackPos.position,Quaternion.LookRotation(playerCam.transform.forward));
 
         float ballScale = Mathf.Lerp(minProjectileScale, maxProjectileScale, power);
         float ballSpeed = Mathf.Lerp(maxProjectileSpeed, minProjectileSpeed, power);

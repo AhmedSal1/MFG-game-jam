@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4180270369153159560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1510213093670605374}
+  - component: {fileID: 1685559191542942653}
+  m_Layer: 0
+  m_Name: BlackHole
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1510213093670605374
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4180270369153159560}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1685559191542942653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4180270369153159560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62d2303413412f14d9da5dd1a198a38b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlackHole
+  voiceCommand: {fileID: 0}
+  playerCam: {fileID: 0}
+  groupImage: {fileID: 0}
+  imagePrefab: {fileID: 6576973494729923490, guid: 0278b20576e889147a828ad6272fd4e6, type: 3}
+  spellName: BlackHole
+  spellText: {fileID: 0}
+  attackPos: {fileID: 0}
+  blackHole: {fileID: 4179360083805845712, guid: 74fa593c780a28846b8d9245e4f80075, type: 3}
+  sfx_BlackHole: {fileID: 8300000, guid: a27252623d9127b45b650ff77ab3da0a, type: 3}
+  shakeFire: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
+  attackCoolDown: 1
+  maxProjectileSpeed: 3
+  minProjectileSpeed: 0.4
+  minProjectileScale: 1
+  maxProjectileScale: 6
+  minProjectileDamage: 7
+  maxProjectileDamage: 25
+  minProjectileDuration: 2
+  maxProjectileDuration: 7

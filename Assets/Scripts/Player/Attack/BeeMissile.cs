@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class BeeMissile : SpellAbstract
 {
-    [SerializeField] private Transform attackPos;
     [SerializeField] private BeeProjectile beeProjectile;
 
     //feel

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &270126826132440093
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6138596324657486841}
+  - component: {fileID: 2668187024174264597}
+  m_Layer: 0
+  m_Name: Freeze
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &6138596324657486841
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270126826132440093}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2668187024174264597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270126826132440093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92c464afa66b6b647a16ab3760ecb2ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Freeze
+  voiceCommand: {fileID: 0}
+  playerCam: {fileID: 0}
+  groupImage: {fileID: 0}
+  imagePrefab: {fileID: 6576973494729923490, guid: 4c7919b9cf4b0fb49ac58322e45fe057, type: 3}
+  spellName: Freeze
+  spellText: {fileID: 0}
+  attackPoint: {fileID: 0}
+  freezeProjectile: {fileID: 2914380767698293276, guid: 588220c65495cb142b3917216d6587ca, type: 3}
+  sfx_Freeze: {fileID: 8300000, guid: 13319854976b5794f81e4977ec19e07a, type: 3}
+  shakeFire: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
+  attackCoolDown: 3
+  maxProjectileSpeed: 10
+  minProjectileSpeed: 3
+  minProjectileScale: 0.5
+  maxProjectileScale: 3
+  minProjectileDamage: 3
+  maxProjectileDamage: 10

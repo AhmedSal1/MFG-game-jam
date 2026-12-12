@@ -112,6 +112,7 @@ MonoBehaviour:
   pathUpdateInterval: 0.2
   coinReward: 5
   expReward: 40
+  xpOrb: {fileID: 788087655224516947, guid: e2aa8bdb31616d749907de0c6d8d1ecc, type: 3}
   freezed: 0
   hoverHeight: 3
   verticalSpeed: 2

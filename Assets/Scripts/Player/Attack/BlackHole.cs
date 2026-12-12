@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class BlackHole : SpellAbstract
 {
-    [SerializeField] private Transform attackPos;
     [SerializeField] private BlackHoleProjectile blackHole;
 
     //feel

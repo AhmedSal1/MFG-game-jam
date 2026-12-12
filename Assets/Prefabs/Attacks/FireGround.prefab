@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5093707334420665849}
   - component: {fileID: 9009932750499127976}
   - component: {fileID: 6233841543578359599}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: FireGround
   m_TagString: Untagged
   m_Icon: {fileID: 0}

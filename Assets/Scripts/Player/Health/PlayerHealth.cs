@@ -28,14 +28,9 @@ public class PlayerHealth : MonoBehaviour
         DamageReduction = Mathf.Clamp01(DamageReduction);
         damage *= (1 - DamageReduction);
         currHealth -= damage;
-        if(DamageReduction == 0)
-        {
-            SoundFXManger.Instance.PlaySoundFXClip(playerHit,transform.position,1,true);
-        }
-        else
-        {
-            SoundFXManger.Instance.PlaySoundFXClip(aegisHit,transform.position,1,true);
-        }
+        
+        SoundFXManger.Instance.PlaySoundFXClip(playerHit,transform.position,1,true);
+
         CameraShakerHandler.Shake(hitShake);
         Bar.DOFillAmount(currHealth / maxHealth,0.5f);
 

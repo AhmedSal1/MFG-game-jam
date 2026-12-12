@@ -27,6 +27,7 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
     [Header("Rewards")]
     [SerializeField] protected int coinReward = 5;
     [SerializeField] protected float expReward;
+    [SerializeField] protected GameObject xpOrb;
 
     //knmockcbabck
     private Vector3 knockbackVelocity;
@@ -262,6 +263,7 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
         }
 
         onDeath?.Invoke(this);
+        ObjectPoolingManger.SpawnObject(xpOrb,transform.position,Quaternion.identity);
 
         if (ObjectPoolingManger.IsPooled(gameObject))
             ObjectPoolingManger.ReturnObjectToPool(gameObject);

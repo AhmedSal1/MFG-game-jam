@@ -2,35 +2,56 @@ using UnityEngine;
 
 public class PauseMenu : MonoBehaviour
 {
+    public static PauseMenu Instance;
+
     [SerializeField] private GameObject pauseGameObject;
-    bool paused = false;
-    void Update()
+
+    public bool IsPaused;
+    private bool menuVisible;
+
+    void Awake()
     {
-        if(InputManger.pauseWasPressed)
-        {
-            pause();
-        }
+        Instance = this;
     }
 
-    void pause()
+    void Start()
     {
-        if(paused)
-        {
-            paused = false;
-            pauseGameObject.SetActive(false);
-            Time.timeScale = 1;
+        pauseGameObject.SetActive(false);
+    }
 
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
-        else
-        {
-            paused = true;
-            pauseGameObject.SetActive(true);
-            Time.timeScale = 0;
-            
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
+    void Update()
+    {
+        if (!InputManger.pauseWasPressed) return;
+
+        if (IsPaused && !menuVisible) return;
+
+        if (IsPaused) Resume();
+        else Pause(true);
+    }
+
+    public void Pause(bool showMenu = true)
+    {
+        if (IsPaused) return;
+
+        IsPaused = true;
+        menuVisible = showMenu;
+        pauseGameObject.SetActive(showMenu);
+
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    public void Resume()
+    {
+        if (!IsPaused) return;
+
+        IsPaused = false;
+        menuVisible = false;
+        pauseGameObject.SetActive(false);
+
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 }

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f18f25b172dee934bb27dd5423c73364, type: 3}
+  m_Name: Ug_Tornado
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeType: 0
+  Name: Tornado
+  Icon: {fileID: 1147685332, guid: be202ac5cf56f7d46a842c1b1dc27ac3, type: 3}
+  spell: {fileID: 5335471125327917843, guid: ba7c9ad2c3d3cd34fbbe4095beb8fa9f, type: 3}
+  powerMultiplier: 1.1
+  cooldownMultiplier: 0.9
