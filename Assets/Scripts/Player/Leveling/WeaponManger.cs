@@ -22,6 +22,8 @@ public class WeaponManger : MonoBehaviour
         if (HasWeapon(weapon) || IsFull) return;
 
         SpellAbstract instance = Instantiate(weapon, weaponObjectContainer);
+        instance.gameObject.SetActive(true);
+        instance.gameObject.SetActive(false);
         ownedWeapons.Add(weapon, instance);
     }
 

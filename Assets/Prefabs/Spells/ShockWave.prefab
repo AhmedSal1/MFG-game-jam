@@ -46,11 +46,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShockWave
   voiceCommand: {fileID: 0}
   playerCam: {fileID: 0}
+  attackPos: {fileID: 0}
   groupImage: {fileID: 0}
   imagePrefab: {fileID: 6576973494729923490, guid: 093eaa9a173e762498d4fae0d7499c70, type: 3}
   spellName: ShockWave
   spellText: {fileID: 0}
-  sfx_ShockWave: {fileID: 8300000, guid: 84431faa9c0553146a82325e309c0121, type: 3}
+  minCooldownMultiplier: 0.2
+  sfx_ShockWave: {fileID: 8300000, guid: 642dc11acd85ef441883c489fd1f7f88, type: 3}
   shockWaveEff: {fileID: 8005918119078555075, guid: 41a61b72f90669d43be1739a2daffaad, type: 3}
   shakeWave: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
   attackCoolDown: 2.5

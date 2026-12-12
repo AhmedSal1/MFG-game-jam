@@ -8,6 +8,7 @@ public class PauseMenu : MonoBehaviour
 
     public bool IsPaused;
     private bool menuVisible;
+    [SerializeField] AudioReverbFilter filter;
 
     void Awake()
     {
@@ -40,6 +41,8 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        filter.enabled = true;
     }
 
     public void Resume()
@@ -53,5 +56,7 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        filter.enabled = false;
     }
 }

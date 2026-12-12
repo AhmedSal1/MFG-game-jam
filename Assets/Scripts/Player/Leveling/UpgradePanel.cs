@@ -7,6 +7,8 @@ public class UpgradePanel : MonoBehaviour
     [SerializeField] private RectTransform panel;
     [SerializeField] private List<UpgradeButton> upgradeButtons;
     [SerializeField] private LevelingManger level;
+    [SerializeField] private GameObject lvlUpParticle;
+    [SerializeField] private AudioClip sfx_LevelUp;
 
     void Awake()
     {
@@ -27,11 +29,11 @@ public class UpgradePanel : MonoBehaviour
     public void OpenPanel(List<UpgradeData> upgradeDatas)
     {
         if (PauseMenu.Instance.IsPaused) return;
-
+        lvlUpParticle.SetActive(true);
         clean();
         panel.gameObject.SetActive(true);
         PauseMenu.Instance.Pause(false);
-
+        SoundFXManger.Instance.PlaySoundFXClip(sfx_LevelUp,transform.position,1,true);
         panel.localScale = Vector3.zero;
         panel.DOScale(1, 0.5f).SetUpdate(true);
 
@@ -60,6 +62,7 @@ public class UpgradePanel : MonoBehaviour
     {
         hideButtons();
         panel.gameObject.SetActive(false);
+        lvlUpParticle.SetActive(false);
         PauseMenu.Instance.Resume();
     }
 

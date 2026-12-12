@@ -46,13 +46,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackHole
   voiceCommand: {fileID: 0}
   playerCam: {fileID: 0}
+  attackPos: {fileID: 0}
   groupImage: {fileID: 0}
   imagePrefab: {fileID: 6576973494729923490, guid: 0278b20576e889147a828ad6272fd4e6, type: 3}
   spellName: BlackHole
   spellText: {fileID: 0}
-  attackPos: {fileID: 0}
+  minCooldownMultiplier: 0.2
   blackHole: {fileID: 4179360083805845712, guid: 74fa593c780a28846b8d9245e4f80075, type: 3}
-  sfx_BlackHole: {fileID: 8300000, guid: a27252623d9127b45b650ff77ab3da0a, type: 3}
+  sfx_BlackHole: {fileID: 8300000, guid: e6d71954d2a38c942bc2cfdc3dc714f5, type: 3}
   shakeFire: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
   attackCoolDown: 1
   maxProjectileSpeed: 3

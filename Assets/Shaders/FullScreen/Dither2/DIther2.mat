@@ -41,9 +41,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DitherStrength: 0
+    - _DitherStrength: 0.151
     m_Colors:
-    - _DitherMatrixTextureResolution: {r: 10, g: 10, b: 0, a: 0}
-    - _Target_Resolution: {r: 1, g: 1, b: 0, a: 0}
+    - _DitherMatrixTextureResolution: {r: 12, g: 12, b: 0, a: 0}
+    - _Target_Resolution: {r: 630, g: 360, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
