@@ -38,6 +38,12 @@ public class MapSpawner : MonoBehaviour
     public int maxChestsOnOpen = 3;
     public int maxActiveChests = 30;
 
+    [Header("Chest Price")]
+    [Min(0)] public int startingChestCost = 5;
+    [Min(0)] public int chestCostGrowth = 3;
+
+    int currentChestCost;
+
     Vector3[] vertices;
     int[] indices;
     int[] validTriangles;
@@ -63,6 +69,8 @@ public class MapSpawner : MonoBehaviour
         RebuildNavMeshCache();
 
         SpawnNextShrine();
+
+        currentChestCost = startingChestCost;
 
         for (int i = 0; i < initialChests; i++)
             SpawnChest();
@@ -156,6 +164,7 @@ public class MapSpawner : MonoBehaviour
 
         if (go.TryGetComponent(out ModifierChest chest))
         {
+            chest.currentNeededMoney = currentChestCost;
             activeChests.Add(chest);
             chest.onOpened += OnChestOpened;
         }
@@ -165,6 +174,12 @@ public class MapSpawner : MonoBehaviour
     {
         chest.onOpened -= OnChestOpened;
         activeChests.Remove(chest);
+
+        currentChestCost += chestCostGrowth;
+        foreach (var other in activeChests)
+        {
+            if (other != null) other.currentNeededMoney = currentChestCost;
+        }
 
         int amount = Random.Range(minChestsOnOpen, maxChestsOnOpen + 1);
         for (int i = 0; i < amount; i++)

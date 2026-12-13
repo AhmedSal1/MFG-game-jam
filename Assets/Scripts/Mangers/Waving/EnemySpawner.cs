@@ -39,6 +39,8 @@ public class EnemySpawner : MonoBehaviour
     private void Start()
     {
         difficultyIncreaseTime = difficultyTimer;
+
+        DataManager.Instance.difficulty = (int)difficulty;
     }
 
     void Update()
@@ -49,6 +51,7 @@ public class EnemySpawner : MonoBehaviour
         {
             difficultyTimer = difficultyIncreaseTime;
             difficulty += difficultyIncrease;
+            DataManager.Instance.difficulty = (int)difficulty;
         }
 
         timer += Time.deltaTime;

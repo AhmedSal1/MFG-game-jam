@@ -7,6 +7,10 @@ public class ModifierChest : MonoBehaviour, IInteractable
 {
     [SerializeField] private ModifierBrain brain;
 
+    [Header("Money")]
+    [Tooltip("Set by MapSpawner. The value here is used only by chests placed by hand.")]
+    [Min(0)] public int currentNeededMoney = 5;
+
     [Header("Amount of modifier in the chest")]
     [Min(0)] public int minItems = 1;
     [Min(0)] public int maxItems = 3;
@@ -14,6 +18,13 @@ public class ModifierChest : MonoBehaviour, IInteractable
     [Header("Spawn")]
     [Tooltip("Distance from the center of the chest.")]
     [Min(0.1f)] public float spawnRadius = 1.5f;
+
+    [Header("Look at player")]
+    [SerializeField] private Transform player;
+    [Tooltip("Degrees per second.")]
+    [SerializeField, Min(0f)] private float turnSpeed = 360f;
+    [Tooltip("Use 90, -90 or 180 if the model's front is not its Z axis.")]
+    [SerializeField] private float yawOffset = 0f;
 
     public event Action<ModifierChest> onOpened;
 
@@ -25,6 +36,25 @@ public class ModifierChest : MonoBehaviour, IInteractable
 
         if (brain == null)
             brain = FindFirstObjectByType<ModifierBrain>();
+
+        FindPlayer();
+    }
+
+    private void Update()
+    {
+        if (player == null)
+        {
+            FindPlayer();
+            if (player == null) return;
+        }
+    }
+
+    private void FindPlayer()
+    {
+        if (player != null) return;
+
+        GameObject found = GameObject.FindGameObjectWithTag("Player");
+        if (found != null) player = found.transform;
     }
 
     public void Interact()
@@ -35,9 +65,6 @@ public class ModifierChest : MonoBehaviour, IInteractable
     public void Open()
     {
         if (opened) return;
-        opened = true;
-
-        onOpened?.Invoke(this);
 
         if (brain == null)
         {
@@ -45,8 +72,24 @@ public class ModifierChest : MonoBehaviour, IInteractable
             return;
         }
 
+        DataManager data = DataManager.Instance;
+        if (data == null)
+        {
+            Debug.LogWarning("ModifierChest: DataManager not found in the scene.", this);
+            return;
+        }
+
+        if (!data.TryRemoveCoin(currentNeededMoney))
+        {
+            Debug.Log($"Not enough coins: {data.coin}/{currentNeededMoney}", this);
+            return;
+        }
+
         List<ModifierItem> items = brain.GetRandomSpawnableModifiers(minItems, maxItems);
-        if (items.Count == 0) return;
+        if (items.Count == 0) return; // nothing to give: don't charge the player
+
+        data.RemoveCoin(currentNeededMoney);
+        opened = true;
 
         float startAngle = Random.Range(0f, 360f);
         float step = 360f / items.Count;
@@ -55,8 +98,10 @@ public class ModifierChest : MonoBehaviour, IInteractable
         {
             float angle = (startAngle + step * i) * Mathf.Deg2Rad;
             SpawnModifier(items[i], angle);
-            Destroy(gameObject);
         }
+
+        onOpened?.Invoke(this);
+        Destroy(gameObject);
     }
 
     private void SpawnModifier(ModifierItem item, float angleRad)

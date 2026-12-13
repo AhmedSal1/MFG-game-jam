@@ -19,4 +19,5 @@ public class RefrenceManger : MonoBehaviour
     public LayerMask playerLayer;
     public LayerMask enemyLayer;
     public LayerMask groundLayer;
+    public LayerMask reachableArea;
 }

@@ -33,6 +33,8 @@ public class fireBallProjectile : MonoBehaviour
     }
     void Hit(GameObject hitObject, Vector3 pointOfHit)
     {
+        if ((RefrenceManger.Instance.reachableArea.value & (1 << hitObject.gameObject.layer)) > 0) return;
+
         if(hitObject.TryGetComponent(out Enemy enemy))
         {
             enemy.TakeDamage((int)damage);

@@ -12,8 +12,10 @@ public class DataManager : MonoBehaviour
     public float Health = 100f;
 
     [Header("Main things")]
+    public int difficulty = 0;
     public int key;
     public int coin;
+    public int Kills = 0;
     public int playerLevel;
     public float statsBoost = 1.25f;
     public float exp;
@@ -141,5 +143,10 @@ public class DataManager : MonoBehaviour
             Debug.Log("NotEnoughCoin");
         }
         
+    }
+
+    public void AddKill()
+    {
+        Kills += 1;
     }
 }
