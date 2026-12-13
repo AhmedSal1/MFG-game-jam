@@ -8,6 +8,9 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public Button DieButton;
+    public GameObject dieObject;
+
     public float hpReagen = 0;
     [SerializeField] private float maxHealth;
     [SerializeField] private AudioClip playerHit;
@@ -24,6 +27,11 @@ public class PlayerHealth : MonoBehaviour
         cangethit = true;
         currHealth = maxHealth;
         StartCoroutine(updateTheHealthBar());
+
+        if(DieButton != null)
+        {
+            
+        }
     }
     private void Update()
     {
@@ -67,8 +75,18 @@ public class PlayerHealth : MonoBehaviour
     }
     void die()
     {
+        dieObject.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    public void ResetScene()
+    {
+        dieObject.SetActive(false);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
     public void damageReduction(float damageReducion, float duration)
     {
         DamageReduction = damageReducion;
