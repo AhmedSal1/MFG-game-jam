@@ -31,6 +31,10 @@ public class MapSpawner : MonoBehaviour
     public int maxShrines = 5;
     public float delayBetweenShrines = 3f;
 
+    [Header("Boss")]
+    public GameObject bossSpawnerPrefab;
+    public float delayBeforeBossSpawner = 3f;
+
     [Header("Chest")]
     public GameObject chestPrefab;
     public int initialChests = 5;
@@ -52,6 +56,8 @@ public class MapSpawner : MonoBehaviour
     NavMeshPath path;
 
     int shrinesSpawned;
+    int shrinesCompleted;
+    BossSpawner currentBossSpawner;
     Shrine currentShrine;
     readonly List<ModifierChest> activeChests = new List<ModifierChest>();
 
@@ -140,7 +146,11 @@ public class MapSpawner : MonoBehaviour
         shrine.onCompleted -= OnShrineCompleted;
         if (currentShrine == shrine) currentShrine = null;
 
-        if (shrinesSpawned < maxShrines)
+        shrinesCompleted++;
+
+        if (shrinesCompleted >= maxShrines)
+            StartCoroutine(SpawnBossSpawner());
+        else
             StartCoroutine(SpawnShrineAfter(delayBetweenShrines));
     }
 
@@ -148,6 +158,39 @@ public class MapSpawner : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         SpawnNextShrine();
+    }
+
+    #endregion
+
+    #region Boss
+
+    IEnumerator SpawnBossSpawner()
+    {
+        if (bossSpawnerPrefab == null)
+        {
+            Debug.LogWarning("MapSpawner: bossSpawnerPrefab not assigned");
+            yield break;
+        }
+
+        yield return new WaitForSeconds(delayBeforeBossSpawner);
+
+        Vector3 pos;
+        Quaternion rot;
+
+        while (!TryGetSpawnPoint(out pos, out rot))
+            yield return new WaitForSeconds(1f);
+
+        GameObject go = ObjectPoolingManger.SpawnObject(bossSpawnerPrefab, pos, rot);
+
+        if (go.TryGetComponent(out BossSpawner bossSpawner))
+        {
+            currentBossSpawner = bossSpawner;
+            bossSpawner.Init(player);
+        }
+        else
+        {
+            Debug.LogWarning("MapSpawner: The boss spawner prefab does not have the BossSpawner component.", go);
+        }
     }
 
     #endregion
@@ -254,6 +297,9 @@ public class MapSpawner : MonoBehaviour
     bool IsTooCloseToOthers(Vector3 p, float minSqr)
     {
         if (currentShrine != null && (currentShrine.transform.position - p).sqrMagnitude < minSqr)
+            return true;
+
+        if (currentBossSpawner != null && (currentBossSpawner.transform.position - p).sqrMagnitude < minSqr)
             return true;
 
         foreach (var chest in activeChests)

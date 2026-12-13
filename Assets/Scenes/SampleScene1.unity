@@ -1501,6 +1501,10 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 6059733238125997404, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
+      propertyPath: bossSpawnerPrefab
+      value: 
+      objectReference: {fileID: 6634773116830737957, guid: 66ab3650bca32484ebeed98214031cd5, type: 3}
+    - target: {fileID: 6059733238125997404, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
       propertyPath: spawnZones.Array.size
       value: 1
       objectReference: {fileID: 0}
