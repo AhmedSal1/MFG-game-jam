@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!65 &435100739 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 1359230247361542389, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
+  m_PrefabInstance: {fileID: 1270713896}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &589688867 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ab26e50a5ab71e04aa95b48fb6bbee56, type: 3}
@@ -981,10 +986,30 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 632925871}
+    - target: {fileID: 532727170680565311, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
+      propertyPath: reachableArea.m_Bits
+      value: 512
+      objectReference: {fileID: 0}
     - target: {fileID: 1257551894846463326, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6059733238125997404, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
+      propertyPath: initialChests
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059733238125997404, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
+      propertyPath: maxActiveChests
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059733238125997404, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
+      propertyPath: spawnZones.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059733238125997404, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
+      propertyPath: 'spawnZones.Array.data[0]'
+      value: 
+      objectReference: {fileID: 435100739}
     - target: {fileID: 6776312342424790896, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.11668
@@ -1112,6 +1137,10 @@ PrefabInstance:
     - target: {fileID: 7800352930167073010, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
       propertyPath: m_Name
       value: MANGERS
+      objectReference: {fileID: 0}
+    - target: {fileID: 8396729409529993353, guid: d5dd5ae4a037ece4fab49e6e81b35dae, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2733,10 +2762,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5930272480940175719, guid: c05678d8ec4a7c2459c88fed875d8fbc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7969718180069435998, guid: c05678d8ec4a7c2459c88fed875d8fbc, type: 3}
-      propertyPath: maxExtraJumps
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8831115342004903130, guid: c05678d8ec4a7c2459c88fed875d8fbc, type: 3}

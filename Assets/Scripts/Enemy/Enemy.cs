@@ -271,6 +271,7 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
         {
             DataManager.Instance.AddCoin(coinReward);
             DataManager.Instance.addExp(expReward);
+            DataManager.Instance.AddKill();
             ObjectPoolingManger.SpawnObject(xpOrb,transform.position,Quaternion.identity);
         }
 
