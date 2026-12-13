@@ -1,16 +1,20 @@
+using System.Collections;
 using DG.Tweening;
 using FirstGearGames.SmoothCameraShaker;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public float hpReagen = 0;
     [SerializeField] private float maxHealth;
     [SerializeField] private AudioClip playerHit;
     [SerializeField] private AudioClip aegisHit;
     [SerializeField] private ShakeData hitShake;
     [SerializeField] private Image Bar;
+    [SerializeField] TextMeshProUGUI healthText;
     
     float DamageReduction = 0;
     private float currHealth;
@@ -19,6 +23,24 @@ public class PlayerHealth : MonoBehaviour
     {
         cangethit = true;
         currHealth = maxHealth;
+        StartCoroutine(updateTheHealthBar());
+    }
+    private void Update()
+    {
+        healthText.text = (int)maxHealth + " / " + (int)currHealth;
+        if (currHealth < maxHealth && currHealth > 0f)
+        {
+            float hpPerSecond = hpReagen / 60f;
+            currHealth = Mathf.Min(currHealth + (hpPerSecond * Time.deltaTime), maxHealth);
+        }
+    }
+    IEnumerator updateTheHealthBar()
+    {
+        while(true)
+        {
+            Bar.DOFillAmount(currHealth / maxHealth,0.5f);
+            yield return new WaitForSeconds(5f);
+        }
     }
     public void takeDamage(float damage)
     {
@@ -55,5 +77,10 @@ public class PlayerHealth : MonoBehaviour
     void resetDamageReduction()
     {
         DamageReduction = 0;
+    }
+    public void increaseHp(float addedHp)
+    {
+        maxHealth += addedHp;
+        Bar.DOFillAmount(currHealth / maxHealth,0.5f);
     }
 }

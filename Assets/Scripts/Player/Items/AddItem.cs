@@ -41,6 +41,12 @@ public class AddItem : MonoBehaviour
                 return new ExtraJump();
             case items.SpeedUp:
                 return new SpeedUp();
+            case items.ShockWaveSpawner:
+                return new ShockWaveSpawner();
+            case items.HpReageon:
+                return new HealthRegen();
+            case items.AddHp:
+                return new HpIncrease();
             default:
                 return new test();
         }
@@ -50,5 +56,8 @@ public enum items
 {
     test,
     ExtraJump,
-    SpeedUp
+    SpeedUp,
+    ShockWaveSpawner,
+    HpReageon,
+    AddHp
 }

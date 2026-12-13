@@ -45,6 +45,8 @@ public class Shrine : MonoBehaviour, IInteractable
     {
         if (activated) return;
 
+        MusicFader.instance.changeMusic(MusicFader.instance.intenceMusic);
+
         if (spawner == null || spawner.enemyTypes.Count == 0)
         {
             Debug.LogWarning("Shrine: enemySpawner don't exist or no enemy in the list");
@@ -95,6 +97,7 @@ public class Shrine : MonoBehaviour, IInteractable
         if (DataManager.Instance != null)
             DataManager.Instance.AddKey();
 
+        MusicFader.instance.changeMusic(MusicFader.instance.gameMusic);
         onCompleted?.Invoke(this);
         Destroy(gameObject, destroyDelay);
     }

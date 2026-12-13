@@ -1304,6 +1304,7 @@ GameObject:
   - component: {fileID: 5232102948772493928}
   - component: {fileID: 4615430292086746049}
   - component: {fileID: 3098622802525863487}
+  - component: {fileID: 8125481849791244691}
   m_Layer: 6
   m_Name: Player(MOVES)
   m_TagString: Player
@@ -1463,6 +1464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c147ac28226b3c4d8c47533ccbf6a74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  hpReagen: 0
   maxHealth: 100
   playerHit: {fileID: 8300000, guid: f447cc9a373b1b94db2759aff1be50bb, type: 3}
   aegisHit: {fileID: 8300000, guid: 34b30df6ab9fc2a4c900fbc0246ace71, type: 3}
@@ -1545,6 +1547,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   moveToPlayerSpeed: 5
+--- !u!114 &8125481849791244691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2480667933916702825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f00ebad760826142a102db4c2846ff4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  sfx_ShockWave: {fileID: 8300000, guid: 642dc11acd85ef441883c489fd1f7f88, type: 3}
+  shockWaveEff: {fileID: 8005918119078555075, guid: 41a61b72f90669d43be1739a2daffaad, type: 3}
+  shakeWave: {fileID: 11400000, guid: 7529c2e8971e7044182af5e7bb0d6a55, type: 2}
 --- !u!1 &2543794776686495125
 GameObject:
   m_ObjectHideFlags: 0
