@@ -26,7 +26,7 @@ public class EnemySpawner : MonoBehaviour
     public int baseMaxAlive = 35;
     public float difficultyIncrease = 1f;
 
-    float difficultyTimer = 120f;
+    [SerializeField] float difficultyTimer = 120f;
 
     float difficultyIncreaseTime;
     float timer;
