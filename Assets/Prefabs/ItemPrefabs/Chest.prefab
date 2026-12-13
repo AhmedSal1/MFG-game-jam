@@ -314,8 +314,12 @@ MonoBehaviour:
   currentNeededMoney: 5
   itemPool:
   - {fileID: 11400000, guid: f35f55c0ab911ca4d9f697874c30aa70, type: 2}
+  - {fileID: 11400000, guid: 8f11be8051c88694689433637fab80cb, type: 2}
+  - {fileID: 11400000, guid: e30ce78600244c845a95382cefd42d48, type: 2}
+  - {fileID: 11400000, guid: c600328529d875541925818b42430fcf, type: 2}
+  - {fileID: 11400000, guid: 29d44369821ac624aab204d788d0b2e3, type: 2}
   minItems: 1
-  maxItems: 3
+  maxItems: 1
   player: {fileID: 0}
   turnSpeed: 360
   yawOffset: 0
