@@ -22,6 +22,7 @@ public class AddItem : MonoBehaviour
             if(i.name == item.GetName())
             {
                 i.stacks += 1;
+                i.item.StartStack(itemHandeler.gameObject);
                 return;
             }
         }
@@ -36,6 +37,10 @@ public class AddItem : MonoBehaviour
         {
             case items.test:
                 return new test();
+            case items.ExtraJump:
+                return new ExtraJump();
+            case items.SpeedUp:
+                return new SpeedUp();
             default:
                 return new test();
         }
@@ -43,5 +48,7 @@ public class AddItem : MonoBehaviour
 }
 public enum items
 {
-    test
+    test,
+    ExtraJump,
+    SpeedUp
 }

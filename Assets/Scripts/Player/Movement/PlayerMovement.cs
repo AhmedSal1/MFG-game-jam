@@ -46,12 +46,18 @@ public class PlayerMovement : MonoBehaviour {
     private Vector3 wallNormalVector;
     private Vector3 dashDir;
 
+    //Extra Jump
+    public int maxExtraJumps = 0;
+    private int extraJumpsLeft;
+    private bool jumpButtonReleased = true;
+
     void Awake() {
         rb = GetComponent<Rigidbody>();
     }
     
     void Start() {
         playerScale =  transform.localScale;
+        extraJumpsLeft = maxExtraJumps;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -74,7 +80,9 @@ public class PlayerMovement : MonoBehaviour {
         y = InputManger.Movement.y;
         jumping = InputManger.JumpIsHeld;
         crouching = InputManger.CrouchIsHeld;
-      
+
+        if (!jumping) jumpButtonReleased = true;
+
         //Crouching
         if (InputManger.CrouchWasPressed)
             StartCrouch();
@@ -107,7 +115,12 @@ public class PlayerMovement : MonoBehaviour {
         CounterMovement(x, y, mag);
         
         //jump
-        if (readyToJump && jumping ) Jump();
+        bool canGroundJump = readyToJump && jumping && CoyoteTimeCounter > 0;
+        bool canAirJump = !grounded && CoyoteTimeCounter <= 0 && jumping && jumpButtonReleased && extraJumpsLeft > 0;
+
+        if (canGroundJump || canAirJump) {
+            Jump(!canGroundJump);
+        }
 
         //Set max speed
         float Speed = maxSpeed;
@@ -142,35 +155,54 @@ public class PlayerMovement : MonoBehaviour {
         rb.AddForce(orientation.transform.right * x * moveSpeed * Time.deltaTime * multiplier);
     }
 
-    private void Jump() {
-        if (CoyoteTimeCounter > 0 && readyToJump) {
-            readyToJump = false;
+    private void Jump(bool isExtraJump) 
+    {
+        if (!readyToJump) return;
 
+        readyToJump = false;
+        jumpButtonReleased = false;
+
+        float forceToApply = jumpForce;
+
+        if (isExtraJump) {
+            extraJumpsLeft--;
+            forceToApply = jumpForce;
+        } else {
             CoyoteTimeCounter = 0;
+        }
 
-            //Add jump forces
-            rb.AddForce(Vector2.up * jumpForce * 1.5f);
-            rb.AddForce(normalVector * jumpForce * 0.5f);
-            
-            //If jumping while falling, reset y velocity.
-            Vector3 vel = rb.linearVelocity;
-            if (rb.linearVelocity.y < 0.5f)
-                rb.linearVelocity = new Vector3(vel.x, 0, vel.z);
-            else if (rb.linearVelocity.y > 0) 
-                rb.linearVelocity = new Vector3(vel.x, vel.y / 2, vel.z);
-            
-            Invoke(nameof(ResetJump), jumpCooldown);
+        //Reset vertical velocity so air jumps feel consistent when falling
+        Vector3 vel = rb.linearVelocity;
+        if (vel.y < 0.5f)
+        {
+            rb.linearVelocity = new Vector3(vel.x, 0, vel.z);
+        }
+        else if (vel.y > 0)
+        {
+            rb.linearVelocity = new Vector3(vel.x, vel.y / 2f, vel.z);
+        }
 
-            SoundFXManger.Instance.PlaySoundFXClip(JumpSfx[Random.Range(0,JumpSfx.Length)] , transform.position , 0.4f , true);
+        //Add jump forces
+        rb.AddForce(Vector2.up * forceToApply * 1.5f);
+        if (!isExtraJump) {
+            rb.AddForce(normalVector * forceToApply * 0.5f);
+        }
+
+        Invoke(nameof(ResetJump), jumpCooldown);
+
+        if (JumpSfx != null && JumpSfx.Length > 0) {
+            SoundFXManger.Instance.PlaySoundFXClip(JumpSfx[Random.Range(0, JumpSfx.Length)], transform.position, 0.4f, true);
         }
     }
-    void coyoteTime()
+
+    void coyoteTime() 
     {
-        if (grounded && readyToJump)
+        if (grounded && readyToJump) 
         {
             CoyoteTimeCounter = CoyoteTime;
-        }
-        else
+            extraJumpsLeft = maxExtraJumps;
+        } 
+        else 
         {
             CoyoteTimeCounter = Mathf.Max(0f, CoyoteTimeCounter - Time.deltaTime);
         }
@@ -233,11 +265,12 @@ public class PlayerMovement : MonoBehaviour {
             rb.linearVelocity = dashDir * force;
             yield return new WaitForFixedUpdate();
 
+            
             if (InputManger.JumpIsHeld && readyToJump && CoyoteTimeCounter > 0)
             {
                 exitSpeed = maxSpeed * 1.8f;
                 rb.linearVelocity = dashDir * exitSpeed;
-                Jump();
+                Jump(false);
                 break;
             }
         }

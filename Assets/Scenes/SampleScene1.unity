@@ -930,7 +930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5cd62b43493f6c4a8f6d9e7c7707155, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  itemToAssign: 0
+  itemToAssign: 2
 --- !u!1 &1227752289
 GameObject:
   m_ObjectHideFlags: 0
@@ -2733,6 +2733,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5930272480940175719, guid: c05678d8ec4a7c2459c88fed875d8fbc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7969718180069435998, guid: c05678d8ec4a7c2459c88fed875d8fbc, type: 3}
+      propertyPath: maxExtraJumps
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8831115342004903130, guid: c05678d8ec4a7c2459c88fed875d8fbc, type: 3}
