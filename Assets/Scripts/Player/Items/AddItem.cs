@@ -7,11 +7,11 @@ public class AddItem : MonoBehaviour
     {
         instance = this;
     }
-    
+    public PlayerItemHandeler itemhandler;
     //for testing u fucker
     void Start()
     {
-        PlayerItemHandeler itemhandler = GetComponent<PlayerItemHandeler>();
+        itemhandler = GetComponent<PlayerItemHandeler>();
         addItem(itemhandler,AssignItem(items.test));
     }
 
