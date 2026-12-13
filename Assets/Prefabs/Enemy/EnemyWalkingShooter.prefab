@@ -101,6 +101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WalikingEnemyShooter
   moveSpeed: 5
   rotationSpeed: 10
+  cylinderRot: 1
   maxHealth: 15
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   modAdd: {fileID: 0}
@@ -142,7 +143,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79741ea992c913f4fae39e7cf04930d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
-  rend: {fileID: 2225437283257512029}
+  rend:
+  - {fileID: 2225437283257512029}
   resetColorTime: 0.1
   glowColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &6454037357080321912

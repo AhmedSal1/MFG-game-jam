@@ -12,18 +12,21 @@ public class WeaponManger : MonoBehaviour
 
     void Start()
     {
-        AddWeapon(startingWeapon);
+        AddWeapon(startingWeapon , true);
     }
 
     public bool HasWeapon(SpellAbstract prefab) => ownedWeapons.ContainsKey(prefab);
 
-    public void AddWeapon(SpellAbstract weapon)
+    public void AddWeapon(SpellAbstract weapon, bool firstWeapon = false)
     {
         if (HasWeapon(weapon) || IsFull) return;
 
         SpellAbstract instance = Instantiate(weapon, weaponObjectContainer);
-        instance.gameObject.SetActive(true);
-        instance.gameObject.SetActive(false);
+        if(!firstWeapon)
+        {
+            instance.gameObject.SetActive(true);
+            instance.gameObject.SetActive(false);
+        }
         ownedWeapons.Add(weapon, instance);
     }
 

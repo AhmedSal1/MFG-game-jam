@@ -258,7 +258,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79741ea992c913f4fae39e7cf04930d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
-  rend: {fileID: 5926922376201907464}
+  rend:
+  - {fileID: 5926922376201907464}
   resetColorTime: 0.1
   glowColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &1805873931650157483

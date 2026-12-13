@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HitFlash : MonoBehaviour
 {
-    [SerializeField] private Renderer rend;
+    [SerializeField] private Renderer[] rend;
     [SerializeField] private float resetColorTime = 0.1f;
     [ColorUsage(true, true)]  [SerializeField] private Color glowColor = Color.white;
     Enemy enemy;
@@ -14,23 +14,30 @@ public class HitFlash : MonoBehaviour
     void OnEnable()
     {
         enemy.onHit += hit;
-        if(rend.material.HasColor("_EmissionColor"))
+        foreach (var rend in rend)
         {
-            rend.material.SetColor("_EmissionColor", Color.black); 
-        }else if(rend.material.HasFloat("_Flash_Opacity"))
-        {
-            rend.material.SetFloat("_Flash_Opacity", 0); 
+            if(rend.material.HasColor("_EmissionColor"))
+            {
+                rend.material.SetColor("_EmissionColor", Color.black); 
+            }else if(rend.material.HasFloat("_Flash_Opacity"))
+            {
+                rend.material.SetFloat("_Flash_Opacity", 0); 
+            }
         }
     }
 
     void hit()
     {
-        if(rend.material.HasColor("_EmissionColor"))
+        foreach (var rend in rend)
         {
-            rend.material.SetColor("_EmissionColor", glowColor); 
-        }else if(rend.material.HasFloat("_Flash_Opacity"))
-        {
-            rend.material.SetFloat("_Flash_Opacity", 1); 
+            if(rend.material.HasColor("_EmissionColor"))
+            {
+                rend.material.SetColor("_EmissionColor", glowColor); 
+            }
+            else if(rend.material.HasFloat("_Flash_Opacity"))
+            {
+                rend.material.SetFloat("_Flash_Opacity", 1); 
+            }
         }
 
         Invoke(nameof(resetColor),resetColorTime);
@@ -38,14 +45,17 @@ public class HitFlash : MonoBehaviour
 
     void resetColor()
     {
-        if(rend.material.HasColor("_EmissionColor"))
+        foreach (var rend in rend)
         {
-            rend.material.SetColor("_EmissionColor", Color.black); 
+            if(rend.material.HasColor("_EmissionColor"))
+            {
+                rend.material.SetColor("_EmissionColor", Color.black); 
+            }else if(rend.material.HasFloat("_Flash_Opacity"))
+            {
+                rend.material.SetFloat("_Flash_Opacity", 0); 
+            }
         }
-        else if(rend.material.HasFloat("_Flash_Opacity"))
-        {
-            rend.material.SetFloat("_Flash_Opacity", 0); 
-        }
+        
     }
 
     void OnDisable()

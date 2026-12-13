@@ -109,8 +109,9 @@ public class FlyingEnemyKamikaze : Enemy
 
         Vector3 playerCenter = player.position + Vector3.up * attackHeight;
 
-        if (Vector3.Distance(transform.position, playerCenter) <= triggerDistance)
+        if (Vector3.Distance(transform.position, playerCenter) <= triggerDistance && !isCharging)
         {
+            SoundFXManger.Instance.PlaySoundFXClip(sfx_ExplosionStart,transform.position,1,true);
             isCharging = true;
             smoothedVelocity = Vector3.zero;
             return;
@@ -135,7 +136,6 @@ public class FlyingEnemyKamikaze : Enemy
 
         chargeTimer += Time.deltaTime;
         float progress = Mathf.Clamp01(chargeTimer / Mathf.Max(chargeTime, 0.01f));
-        SoundFXManger.Instance.PlaySoundFXClip(sfx_ExplosionStart,transform.position,1,true);
 
         if (visualModel != null)
         {
