@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class ItemTestTrigger : MonoBehaviour
 {
-    [SerializeField] items itemToAssign;
+    [SerializeField] ItemSO item;
     void OnTriggerEnter(Collider other)
     {
         if(other.gameObject == RefrenceManger.Instance.player.gameObject)
         {
-            AddItem.instance.addItem(AddItem.instance.itemhandler,AddItem.instance.AssignItem(itemToAssign));
+            AddItem.instance.addItem(AddItem.instance.itemhandler,AddItem.instance.AssignItem(item.item));
         }
     }
 }
