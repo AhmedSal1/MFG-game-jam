@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6124298016352295735}
   - component: {fileID: 4211680895447532995}
   m_Layer: 0
-  m_Name: Aiges
+  m_Name: Aegis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -60,8 +60,8 @@ MonoBehaviour:
   maxProjectileDuration: 7
   minProjectileKnockBack: 2
   maxProjectileKnockBack: 7
-  minDashForce: 150
-  maxDashForce: 250
+  minDashForce: 25
+  maxDashForce: 50
   minReduction: 0.3
   maxReduction: 2
   dashDuration: 0.5

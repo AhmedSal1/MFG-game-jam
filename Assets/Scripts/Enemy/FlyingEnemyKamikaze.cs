@@ -21,6 +21,7 @@ public class FlyingEnemyKamikaze : Enemy
     [SerializeField] private float explosionDamage = 15f;
     [SerializeField] private ParticleSystem explosionEffect;
     [SerializeField] private AudioClip sfx_Explosion;
+    [SerializeField] private AudioClip sfx_ExplosionStart;
 
     [Header("Visuals")]
     [Tooltip("Child model of this object. The root is never touched.")]
@@ -134,6 +135,7 @@ public class FlyingEnemyKamikaze : Enemy
 
         chargeTimer += Time.deltaTime;
         float progress = Mathf.Clamp01(chargeTimer / Mathf.Max(chargeTime, 0.01f));
+        SoundFXManger.Instance.PlaySoundFXClip(sfx_ExplosionStart,transform.position,1,true);
 
         if (visualModel != null)
         {

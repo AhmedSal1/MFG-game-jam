@@ -215,6 +215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WalkingEnemy
   moveSpeed: 6
   rotationSpeed: 5
+  cylinderRot: 1
   maxHealth: 8
   deathParticle: {fileID: 6791854368664798849, guid: fab394471f7b8bf4baa54a52d1389fe5, type: 3}
   modAdd: {fileID: 0}

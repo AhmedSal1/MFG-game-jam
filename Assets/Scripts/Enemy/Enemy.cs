@@ -8,6 +8,7 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
     [Header("Enemy Stats")]
     [SerializeField] protected float moveSpeed;
     [SerializeField] protected float rotationSpeed;
+    [SerializeField] protected bool cylinderRot = true;
     [SerializeField] protected int maxHealth;
     [SerializeField] protected ParticleSystem deathParticle;
     [HideInInspector] public EnemyModifierAdd modAdd;
@@ -90,7 +91,7 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
     {
         float growth = Mathf.Max(0f, difficulty * multiplier);
 
-        maxHealth = Mathf.Max(1, Mathf.RoundToInt(baseMaxHealth * (growth * healthGrowth)));
+        maxHealth = Mathf.Max(1, Mathf.RoundToInt(baseMaxHealth + (growth * healthGrowth)));
         currentHealth = maxHealth;
 
         damageMultipliers = growth * damageGrowth;
@@ -151,12 +152,22 @@ public abstract class Enemy : MonoBehaviour, IDifficultyScalable
 
     protected void MoveController(Vector3 horizontalVelocity)
     {
-        Vector3 lookDirection = horizontalVelocity;
-        lookDirection.y = 0;
-        if(lookDirection.sqrMagnitude < 0.01f)
-            lookDirection = GetDirectionToPlayer();
-        
-        RotateTowards(GetLookDirection(horizontalVelocity));
+        Vector3 lookDirection;
+
+        if (cylinderRot)
+        {
+            lookDirection = horizontalVelocity;
+            lookDirection.y = 0f;
+        }
+        else
+        {
+            lookDirection = player.position - transform.position;
+        }
+
+        if (lookDirection.sqrMagnitude < 0.01f)
+            lookDirection = cylinderRot ? GetDirectionToPlayer() : player.position - transform.position;
+
+        RotateTowards(lookDirection);
         
         if(freezed) return;
 
