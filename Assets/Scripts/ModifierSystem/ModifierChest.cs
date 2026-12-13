@@ -3,21 +3,26 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+public enum ModifierRarity
+{
+    Common,
+    Uncommon,
+    Rare,
+    Epic,
+    Legendary
+}
+
 public class ModifierChest : MonoBehaviour, IInteractable
 {
-    [SerializeField] private ModifierBrain brain;
-
     [Header("Money")]
     [Tooltip("Set by MapSpawner. The value here is used only by chests placed by hand.")]
     [Min(0)] public int currentNeededMoney = 5;
 
-    [Header("Amount of modifier in the chest")]
+    [Header("Loot")]
+    [Tooltip("Tutti gli oggetti che questa chest puo' dare.")]
+    [SerializeField] private List<ItemSO> itemPool = new List<ItemSO>();
     [Min(0)] public int minItems = 1;
     [Min(0)] public int maxItems = 3;
-
-    [Header("Spawn")]
-    [Tooltip("Distance from the center of the chest.")]
-    [Min(0.1f)] public float spawnRadius = 1.5f;
 
     [Header("Look at player")]
     [SerializeField] private Transform player;
@@ -33,10 +38,6 @@ public class ModifierChest : MonoBehaviour, IInteractable
     private void OnEnable()
     {
         opened = false;
-
-        if (brain == null)
-            brain = FindFirstObjectByType<ModifierBrain>();
-
         FindPlayer();
     }
 
@@ -47,6 +48,13 @@ public class ModifierChest : MonoBehaviour, IInteractable
             FindPlayer();
             if (player == null) return;
         }
+
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.001f) return;
+
+        Quaternion target = Quaternion.LookRotation(direction) * Quaternion.Euler(0f, yawOffset, 0f);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
     }
 
     private void FindPlayer()
@@ -66,12 +74,6 @@ public class ModifierChest : MonoBehaviour, IInteractable
     {
         if (opened) return;
 
-        if (brain == null)
-        {
-            Debug.LogWarning("ModifierChest: ModifierBrain not found in the scene.", this);
-            return;
-        }
-
         DataManager data = DataManager.Instance;
         if (data == null)
         {
@@ -79,58 +81,92 @@ public class ModifierChest : MonoBehaviour, IInteractable
             return;
         }
 
+        if (AddItem.instance == null)
+        {
+            Debug.LogWarning("ModifierChest: AddItem not found in the scene.", this);
+            return;
+        }
+
+        // Prima estraggo, poi faccio pagare: se non c'e' niente da dare, non si paga
+        List<ItemSO> drops = RollItems(data);
+        if (drops.Count == 0) return;
+
         if (!data.TryRemoveCoin(currentNeededMoney))
         {
             Debug.Log($"Not enough coins: {data.coin}/{currentNeededMoney}", this);
             return;
         }
 
-        List<ModifierItem> items = brain.GetRandomSpawnableModifiers(minItems, maxItems);
-        if (items.Count == 0) return; // nothing to give: don't charge the player
-
-        data.RemoveCoin(currentNeededMoney);
         opened = true;
 
-        float startAngle = Random.Range(0f, 360f);
-        float step = 360f / items.Count;
-
-        for (int i = 0; i < items.Count; i++)
+        foreach (ItemSO drop in drops)
         {
-            float angle = (startAngle + step * i) * Mathf.Deg2Rad;
-            SpawnModifier(items[i], angle);
+            AddItem.instance.GiveItem(drop);
+            Debug.Log($"Chest: ricevuto {drop.itemName} ({drop.rarity})");
         }
 
         onOpened?.Invoke(this);
         Destroy(gameObject);
     }
 
-    private void SpawnModifier(ModifierItem item, float angleRad)
+    // Lo stesso oggetto puo' uscire piu' volte, tanto si stacka
+    private List<ItemSO> RollItems(DataManager data)
     {
-        if (item.prefab == null)
+        List<ItemSO> result = new List<ItemSO>();
+        int count = Random.Range(minItems, maxItems + 1);
+
+        for (int i = 0; i < count; i++)
         {
-            Debug.LogWarning($"The modifier '{item.modifierName}' don't have a prefab.", item);
-            return;
+            ItemSO picked = PickWeighted(data);
+            if (picked != null) result.Add(picked);
         }
 
-        Vector3 offset = new Vector3(Mathf.Cos(angleRad), 0f, Mathf.Sin(angleRad));
-        Vector3 position = transform.position + offset * spawnRadius;
+        return result;
+    }
 
-        GameObject obj = Instantiate(item.prefab, position, Quaternion.identity);
+    private ItemSO PickWeighted(DataManager data)
+    {
+        float totalWeight = 0f;
+        foreach (ItemSO so in itemPool)
+        {
+            if (so != null) totalWeight += GetWeight(data, so.rarity);
+        }
 
-        if (obj.TryGetComponent(out ModifierPickup pickup))
-            pickup.Init(brain, item);
-        else
-            Debug.LogError($"The prefab of '{item.modifierName}' has no ModifierPickup on its root.", obj);
+        if (totalWeight <= 0f) return null;
+
+        float roll = Random.Range(0f, totalWeight);
+        ItemSO last = null;
+
+        foreach (ItemSO so in itemPool)
+        {
+            if (so == null) continue;
+
+            float weight = GetWeight(data, so.rarity);
+            if (weight <= 0f) continue;
+
+            last = so;
+            roll -= weight;
+            if (roll <= 0f) return so;
+        }
+
+        return last;
+    }
+
+    private float GetWeight(DataManager data, ModifierRarity rarity)
+    {
+        switch (rarity)
+        {
+            case ModifierRarity.Common: return data.commonWeight;
+            case ModifierRarity.Uncommon: return data.uncommonWeight;
+            case ModifierRarity.Rare: return data.rareWeight;
+            case ModifierRarity.Epic: return data.epicWeight;
+            case ModifierRarity.Legendary: return data.legendaryWeight;
+            default: return 0f;
+        }
     }
 
     private void OnValidate()
     {
         if (maxItems < minItems) maxItems = minItems;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, spawnRadius);
     }
 }

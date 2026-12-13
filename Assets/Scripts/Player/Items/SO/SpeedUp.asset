@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: SpeedUp
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemName: SpeedUp
-  item: 4
+  item: 2
+  rarity: 0

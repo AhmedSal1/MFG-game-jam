@@ -3,30 +3,34 @@ using UnityEngine;
 public class AddItem : MonoBehaviour
 {
     public static AddItem instance;
+    public PlayerItemHandeler itemhandler;
+
     void Awake()
     {
         instance = this;
+        if (itemhandler == null)
+            itemhandler = GetComponent<PlayerItemHandeler>();
     }
-    public PlayerItemHandeler itemhandler;
-    //for testing u fucker
-    void Start()
+
+    // Usato dalla chest: crea l'oggetto e lo stacca direttamente sul player
+    public void GiveItem(ItemSO so)
     {
-        itemhandler = GetComponent<PlayerItemHandeler>();
-        addItem(itemhandler,AssignItem(items.test));
+        if (so == null || itemhandler == null) return;
+        addItem(itemhandler, AssignItem(so.item));
     }
 
     public void addItem(PlayerItemHandeler itemHandeler, ItemBase item)
     {
         foreach (ItemList i in itemHandeler.items)
         {
-            if(i.name == item.GetName())
+            if (i.name == item.GetName())
             {
                 i.stacks += 1;
                 i.item.StartStack(itemHandeler.gameObject);
                 return;
             }
         }
-        ItemList itemToAdd = new ItemList(item,item.GetName(),1);
+        ItemList itemToAdd = new ItemList(item, item.GetName(), 1);
         itemHandeler.items.Add(itemToAdd);
         itemHandeler.AddItemToUpdate(itemToAdd);
     }
@@ -52,6 +56,7 @@ public class AddItem : MonoBehaviour
         }
     }
 }
+
 public enum items
 {
     test,

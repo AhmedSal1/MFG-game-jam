@@ -2,14 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum ModifierRarity
-{
-    Common,
-    Uncommon,
-    Rare,
-    Epic,
-    Legendary
-}
+
 
 public enum ModifierType
 {
