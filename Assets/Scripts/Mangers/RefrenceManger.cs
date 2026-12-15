@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 [DefaultExecutionOrder(-50)]
@@ -20,4 +21,6 @@ public class RefrenceManger : MonoBehaviour
     public LayerMask enemyLayer;
     public LayerMask groundLayer;
     public LayerMask reachableArea;
+
+    public TextMeshProUGUI chest;
 }

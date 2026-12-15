@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class MicrophoneVolumeLevel : MonoBehaviour
 {
     [SerializeField] private VoiceProcessor voiceProcessor;
+    [SerializeField] private MicSensitivity sens;
 
     public Image bar; 
 
@@ -46,6 +47,6 @@ public class MicrophoneVolumeLevel : MonoBehaviour
         Level = _smooth;
         PeakVol = _peakRaw;
 
-        bar.fillAmount = Mathf.Clamp01(Level );
+        bar.fillAmount = Mathf.Clamp01(Level * sens.Gain);
     }
 }

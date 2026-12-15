@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4009079195833242567}
   - component: {fileID: 5926922376201907464}
   - component: {fileID: 1385472130210862212}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: goblin_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -352,13 +352,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundEffPrefab
       objectReference: {fileID: 0}
+    - target: {fileID: 4434882694931883321, guid: a27fcebb8aad7784699cbf896cb6bf52, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5188688933616337356, guid: a27fcebb8aad7784699cbf896cb6bf52, type: 3}
       propertyPath: Loop
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5188688933616337356, guid: a27fcebb8aad7784699cbf896cb6bf52, type: 3}
       propertyPath: m_Volume
-      value: 0.35
+      value: 0.16
       objectReference: {fileID: 0}
     - target: {fileID: 5188688933616337356, guid: a27fcebb8aad7784699cbf896cb6bf52, type: 3}
       propertyPath: m_Resource

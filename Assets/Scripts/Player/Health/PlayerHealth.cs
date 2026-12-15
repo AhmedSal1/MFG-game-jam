@@ -28,14 +28,11 @@ public class PlayerHealth : MonoBehaviour
         currHealth = maxHealth;
         StartCoroutine(updateTheHealthBar());
 
-        if(DieButton != null)
-        {
-            
-        }
+        Time.timeScale = 1;
     }
     private void Update()
     {
-        healthText.text = (int)maxHealth + " / " + (int)currHealth;
+        healthText.text = (int)currHealth + " / " + (int)maxHealth;
         if (currHealth < maxHealth && currHealth > 0f)
         {
             float hpPerSecond = hpReagen / 60f;
@@ -76,15 +73,15 @@ public class PlayerHealth : MonoBehaviour
     void die()
     {
         dieObject.SetActive(true);
-
+        PauseMenu.Instance.Pause(false);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
     public void ResetScene()
     {
-        dieObject.SetActive(false);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        //dieObject.SetActive(false);
+        ScreenFader.instance.loadLevel(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void damageReduction(float damageReducion, float duration)

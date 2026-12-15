@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,13 +20,14 @@ public class LevelingManger : MonoBehaviour
     List<UpgradeData> selectedUpgrade = new List<UpgradeData>();
 
     [SerializeField] int choicesPerLevel = 4;
-
+    [SerializeField] TextMeshProUGUI lvl;
     int toGetToLevel => currLevel * 70;
 
     public static LevelingManger instance;
     void Awake()
     {
         instance = this;
+        lvl.text = "Lvl " + currLevel;
     }
 
     public void addXp(int amount)
@@ -55,7 +57,7 @@ public class LevelingManger : MonoBehaviour
         currXp -= toGetToLevel;
         currLevel++;
         UpdateXpBar(true);
-
+        lvl.text = "Lvl " + currLevel;
         selectedUpgrade = GetUpgrade(choicesPerLevel);
 
         if (selectedUpgrade.Count == 0) return;

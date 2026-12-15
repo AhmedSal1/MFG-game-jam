@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -97,11 +98,16 @@ public class ModifierChest : MonoBehaviour, IInteractable
             return;
         }
 
+        data.RemoveCoin(currentNeededMoney);
         opened = true;
 
         foreach (ItemSO drop in drops)
         {
             AddItem.instance.GiveItem(drop);
+            RefrenceManger.Instance.chest.gameObject.SetActive(true);
+            RefrenceManger.Instance.chest.text = drop.itemName;
+            RefrenceManger.Instance.chest.alpha = 0;
+            RefrenceManger.Instance.chest.DOFade(1,1f).OnComplete(()=> { RefrenceManger.Instance.chest.DOFade(0,3).OnComplete(()=>{RefrenceManger.Instance.chest.gameObject.SetActive(false);}).SetUpdate(true);});
             Debug.Log($"Chest: ricevuto {drop.itemName} ({drop.rarity})");
         }
 

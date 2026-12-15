@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b5eeecb3aa8c824ead9fc68d80064ea, type: 3}
   m_Name: SpeedUp
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: SpeedUp
+  itemName: Speed Up
   item: 2
   rarity: 0

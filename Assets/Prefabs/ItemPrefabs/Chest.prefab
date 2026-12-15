@@ -311,9 +311,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f8b898db56d8c743a55293c6d376fbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModifierChest
-  currentNeededMoney: 5
+  currentNeededMoney: 20
   itemPool:
-  - {fileID: 11400000, guid: f35f55c0ab911ca4d9f697874c30aa70, type: 2}
+  - {fileID: 11400000, guid: 0cadaf307086eca4287c17bcb92ce2a6, type: 2}
   - {fileID: 11400000, guid: 8f11be8051c88694689433637fab80cb, type: 2}
   - {fileID: 11400000, guid: e30ce78600244c845a95382cefd42d48, type: 2}
   - {fileID: 11400000, guid: c600328529d875541925818b42430fcf, type: 2}

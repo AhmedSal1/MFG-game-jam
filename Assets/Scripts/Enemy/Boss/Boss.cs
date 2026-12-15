@@ -1,5 +1,8 @@
 using System.Collections;
+using DG.Tweening;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Boss : Enemy
 {
@@ -56,6 +59,8 @@ public class Boss : Enemy
     private Quaternion visualStartRot;
     private Collider playerCollider;
     private PlayerHealth playerHealth;
+    [SerializeField] Image healthBar;
+    [SerializeField] TextMeshProUGUI healthText;
 
     protected override void Awake()
     {
@@ -77,6 +82,7 @@ public class Boss : Enemy
         base.OnEnable();
         ResetAttackState();
         nextAttackTime = Time.time + attackInterval;
+        UpdateHealthUI();
     }
 
     private void OnDisable()
@@ -101,6 +107,21 @@ public class Boss : Enemy
 
         PlaySound(HitAudio);
         base.TakeDamage(damage);
+        UpdateHealthUI();
+    }
+
+    public override void ApplyDifficulty(float difficulty, float multiplier)
+    {
+        base.ApplyDifficulty(difficulty, multiplier);
+        UpdateHealthUI();
+    }
+
+    private void UpdateHealthUI()
+    {
+        int shown = Mathf.Max(currentHealth, 0);
+        healthBar.DOKill(); // stop the previous tween
+        healthBar.DOFillAmount((float)shown / maxHealth, 0.5f);
+        healthText.text = shown + " / " + maxHealth;
     }
 
     // the boss is immune to knockback
@@ -144,7 +165,11 @@ public class Boss : Enemy
         if (toPlayer.magnitude > laserRange) return false;
 
         // random pick between the two attacks (50/50)
-        bool useLaser = Random.value < 0.5f;
+        Vector3 farEdge = slamArea.transform.TransformPoint(slamArea.center + Vector3.forward * slamArea.size.z * 0.5f);
+        Vector3 reach = farEdge - transform.position;
+        reach.y = 0f;
+
+        bool useLaser = toPlayer.magnitude > reach.magnitude || Random.value < 0.5f;
         Debug.Log($"{name} attack: {(useLaser ? "Laser Beam" : "Ground Slam")}");
 
         IEnumerator attack = useLaser ? LaserBeam() : GroundSlam();
@@ -167,7 +192,8 @@ public class Boss : Enemy
         yield return Shake();
 
         // the position is saved NOW and no longer follows the player
-        Vector3 target = GetPlayerCenter();
+        Vector3 aimDirection = (GetPlayerCenter() - firePoint.position).normalized;
+        Vector3 target = firePoint.position + aimDirection * laserRange;
         Vector3 flatDirection = target - transform.position;
         flatDirection.y = 0f;
 
@@ -341,6 +367,7 @@ public class Boss : Enemy
         if(isDead) return;
 
         MusicFader.instance.changeMusic(MusicFader.instance.gameMusic);
+        ScreenFader.instance.loadLevel(1,3);
         base.Die(killedByPlayer);
     }
 

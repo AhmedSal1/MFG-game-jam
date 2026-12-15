@@ -189,7 +189,7 @@ GameObject:
   - component: {fileID: 6965658804774071032}
   - component: {fileID: 5315053239764103447}
   - component: {fileID: 7610559803527459504}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: phantom_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

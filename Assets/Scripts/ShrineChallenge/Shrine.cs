@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -97,6 +98,10 @@ public class Shrine : MonoBehaviour, IInteractable
         if (DataManager.Instance != null)
             DataManager.Instance.AddKey();
 
+        RefrenceManger.Instance.chest.gameObject.SetActive(true);
+        RefrenceManger.Instance.chest.text = "SHRINE BEATEN";
+        RefrenceManger.Instance.chest.alpha = 0;
+        RefrenceManger.Instance.chest.DOFade(1,1f).OnComplete(()=> { RefrenceManger.Instance.chest.DOFade(0,3).OnComplete(()=>{RefrenceManger.Instance.chest.gameObject.SetActive(false);}).SetUpdate(true);});
         MusicFader.instance.changeMusic(MusicFader.instance.gameMusic);
         onCompleted?.Invoke(this);
         Destroy(gameObject, destroyDelay);
